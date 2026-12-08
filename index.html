@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FixFirst</title>
+<meta name="claude:search" content="FixFirst is a pay-per-recovered-client win-back service for med spas and clinics. It diagnoses why each lapsed client stopped booking, fixes the cause with your approval, then reaches out with proof. The page includes a live recovery calculator, pricing, a 90-day guarantee, and a free Lost Client Audit request form.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Figtree:wght@400;600&display=swap">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#f6f1ee;--surf:#fffdfb;--ink:#17302f;--mute:#4d6463;--line:#d9cdc7;--brand:#14504f;--brand-ink:#fff;--accent:#c8566b;--tint:#e9dcd6;--focus:#c8566b;
+--serif:"Fraunces",Georgia,serif;--sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+--s-h1:clamp(32px,5.2vw,48px);--s-h2:28px;--s-body:17px;--s-sm:14px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1c1c;--surf:#152827;--ink:#eee4df;--mute:#a9bcb9;--line:#2c4543;--brand:#e9a1ae;--brand-ink:#1a2020;--accent:#e9a1ae;--tint:#1d3533;--focus:#f0b8c2}}
+:root[data-theme=dark]{--bg:#0e1c1c;--surf:#152827;--ink:#eee4df;--mute:#a9bcb9;--line:#2c4543;--brand:#e9a1ae;--brand-ink:#1a2020;--accent:#e9a1ae;--tint:#1d3533;--focus:#f0b8c2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--s-body)/1.6 var(--sans)}
+h1,h2{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0 0 16px;letter-spacing:-.01em}
+h1{font-size:var(--s-h1)}h2{font-size:var(--s-h2)}
+h3{font:600 var(--s-body)/1.4 var(--sans);margin:0 0 6px}
+p{margin:0 0 14px}
+.sm{font-size:var(--s-sm);color:var(--mute)}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+.alt{background:var(--tint)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:0;border-radius:999px;background:var(--brand);color:var(--brand-ink);font:600 var(--s-body)/1 var(--sans);text-decoration:none;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-1px)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:8px;min-height:64px;flex-wrap:wrap}
+.logo{font:600 22px var(--serif);color:var(--ink);text-decoration:none;margin-right:auto;min-height:44px;display:inline-flex;align-items:center}
+nav a.l{color:var(--ink);text-decoration:none;min-height:44px;padding:0 10px;display:none;align-items:center}
+nav a.l:hover{text-decoration:underline}
+@media(min-width:860px){nav a.l{display:inline-flex}}
+.tt{min-height:44px;min-width:44px;border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:999px;cursor:pointer;font:500 var(--s-sm) var(--sans);padding:0 14px}
+.hero{padding:48px 0 56px}
+.hero .wrap{display:grid;gap:32px;align-items:center}
+@media(min-width:860px){.hero .wrap{grid-template-columns:1fr 1fr}}
+.hero svg{width:100%;height:auto;max-height:420px}
+.hero p.sub{color:var(--mute)}
+.cols{display:grid;gap:20px}
+@media(min-width:760px){.cols.c2{grid-template-columns:1fr 1fr}.cols.c4{grid-template-columns:repeat(4,1fr)}.cols.c3{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:22px}
+.stat{border-left:4px solid var(--accent);padding-left:16px;margin-top:20px}
+table{width:100%;border-collapse:collapse;background:var(--surf);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--brand);color:var(--brand-ink);font-weight:600}
+td:last-child{font-weight:600}
+tr:last-child td{border-bottom:0}
+blockquote{margin:0;padding:24px;background:var(--surf);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;font:500 20px/1.5 var(--serif)}
+.calc{display:grid;gap:24px}
+@media(min-width:760px){.calc{grid-template-columns:1fr 1fr}}
+label{display:block;font-weight:600;margin-bottom:6px}
+input{width:100%;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:400 var(--s-body) var(--sans);margin-bottom:16px}
+.result{background:var(--brand);color:var(--brand-ink);border-radius:16px;padding:28px;display:flex;flex-direction:column;justify-content:center}
+.result strong{font:600 var(--s-h1)/1.1 var(--serif);display:block;word-break:break-word}
+.result .sm{color:inherit;opacity:.85}
+ul.clean{list-style:none;padding:0;margin:0}
+ul.clean li{padding:12px 0;border-bottom:1px solid var(--line)}
+ul.clean li:last-child{border:0}
+details{background:var(--surf);border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
+summary{min-height:48px;padding:12px 18px;font-weight:600;cursor:pointer;display:flex;align-items:center}
+details p{padding:0 18px;margin:0 0 16px;color:var(--mute)}
+#msg{margin-top:16px;padding:14px 16px;border-radius:10px;background:var(--surf);border:1px solid var(--accent)}
+footer{padding:32px 0;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:no-preference){.slot-fill{animation:pop 3.2s ease-in-out infinite}.slot-fill:nth-of-type(2){animation-delay:.5s}.slot-fill:nth-of-type(3){animation-delay:1s}.slot-fill:nth-of-type(4){animation-delay:1.5s}}
+@keyframes pop{0%,35%{opacity:0}55%,100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav aria-label="Main">
+<a class="logo" href="#top">FixFirst</a>
+<a class="l" href="#problem">Problem</a><a class="l" href="#how">How it works</a><a class="l" href="#calc">Calculator</a><a class="l" href="#pricing">Pricing</a><a class="l" href="#faq">FAQ</a>
+<button class="tt" id="theme" type="button" aria-label="Toggle light or dark theme">Theme</button>
+<a class="btn" href="#audit">Free audit</a>
+</nav></div></header>
+<main id="top">
+<section class="hero"><div class="wrap">
+<div>
+<h1>Find out why your clients left. Fix it. Then win them back.</h1>
+<p class="sub">FixFirst diagnoses why each lapsed client stopped booking, fixes the cause with your approval, then reaches out with proof. You pay only for clients who come back.</p>
+<a class="btn" href="#audit">Get my free Lost Client Audit</a>
+</div>
+<svg viewBox="0 0 480 400" role="img" aria-labelledby="hs-t"><title id="hs-t">A calendar with empty slots that refill as a returning-client path curves back into it</title>
+<rect x="30" y="40" width="420" height="320" rx="22" fill="var(--surf)" stroke="var(--line)" stroke-width="2"/>
+<path d="M30 62a22 22 0 0 1 22-22h376a22 22 0 0 1 22 22v34H30z" fill="var(--brand)"/>
+<circle cx="90" cy="40" r="7" fill="var(--bg)"/><circle cx="390" cy="40" r="7" fill="var(--bg)"/>
+<g fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="5 5">
+<rect x="55" y="120" width="70" height="52" rx="10"/><rect x="145" y="120" width="70" height="52" rx="10"/><rect x="235" y="120" width="70" height="52" rx="10"/><rect x="325" y="120" width="70" height="52" rx="10"/>
+<rect x="55" y="192" width="70" height="52" rx="10"/><rect x="145" y="192" width="70" height="52" rx="10"/><rect x="235" y="192" width="70" height="52" rx="10"/><rect x="325" y="192" width="70" height="52" rx="10"/>
+</g>
+<g fill="var(--accent)">
+<rect x="55" y="120" width="70" height="52" rx="10" opacity=".9"/><rect x="235" y="192" width="70" height="52" rx="10" opacity=".9"/>
+<rect class="slot-fill" x="145" y="120" width="70" height="52" rx="10"/><rect class="slot-fill" x="325" y="120" width="70" height="52" rx="10"/><rect class="slot-fill" x="145" y="192" width="70" height="52" rx="10"/><rect class="slot-fill" x="325" y="192" width="70" height="52" rx="10"/>
+</g>
+<path d="M440 330C400 380 300 330 260 300S150 270 120 290" fill="none" stroke="var(--brand)" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"/>
+<circle cx="440" cy="330" r="12" fill="var(--bg)" stroke="var(--brand)" stroke-width="4"/>
+<path d="M105 290l22-12v24z" fill="var(--brand)"/>
+<circle cx="190" cy="296" r="7" fill="var(--brand)"/><circle cx="320" cy="335" r="7" fill="var(--brand)"/>
+</svg>
+</div></section>
+
+<section id="problem" class="alt"><div class="wrap">
+<h2>Most clients don't leave angry</h2>
+<p>Nothing pulled them back: no follow-up, no rebooking prompt, a calendar that filled first. Then a generic "we miss you" email arrives months late and fixes nothing.</p>
+<div class="stat"><p><strong>Industry estimate:</strong> top clinics rebook about 63% of clients against a 34% median.</p><p class="sm">Source: Zenoti (vendor source).</p></div>
+</div></section>
+
+<section id="how"><div class="wrap">
+<h2>How Fix-First works</h2>
+<div class="cols c4">
+<div class="card"><h3>Autopsy</h3><p>You send a client export. We tag each lapsed client with a likely reason, using your reviews and tickets.</p></div>
+<div class="card"><h3>Score</h3><p>We rank clients by recoverability, so you see where the money is.</p></div>
+<div class="card"><h3>Fix</h3><p>You approve a fix for each top reason: more slots, a plan, a provider re-consult.</p></div>
+<div class="card"><h3>Reach out with proof</h3><p>Personalized messages go out, capped and opt-out honored. You approve every one.</p></div>
+</div></div></section>
+
+<section class="alt"><div class="wrap">
+<h2>What makes it different</h2>
+<table><thead><tr><th scope="col">Typical win-back tool</th><th scope="col">FixFirst</th></tr></thead><tbody>
+<tr><td style="font-weight:400">Sends a sequence by last-visit date</td><td>Finds the reason each client left</td></tr>
+<tr><td style="font-weight:400">Messages without changing anything</td><td>Fixes the cause first</td></tr>
+<tr><td style="font-weight:400">Software fee or retainer</td><td>Pay per recovered client</td></tr>
+<tr><td style="font-weight:400">Same blast to everyone</td><td>Ranks clients by recoverability</td></tr>
+</tbody></table>
+</div></section>
+
+<section><div class="wrap">
+<h2>Example fix-first message</h2>
+<p class="sm">Example only.</p>
+<blockquote>Hi Dana, you mentioned booking was hard to fit in. We now have Saturday slots and online booking takes about 30 seconds. Want me to hold one for you?</blockquote>
+</div></section>
+
+<section id="calc" class="alt"><div class="wrap">
+<h2>Recovery calculator</h2>
+<p>Lapsed clients × recovery rate × average visit value = potential recovered revenue.</p>
+<div class="calc">
+<div class="card">
+<label for="lapsed">Lapsed clients</label><input id="lapsed" type="number" inputmode="numeric" min="0" value="400">
+<label for="rate">Recovery rate (%) - placeholder assumption</label><input id="rate" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="5">
+<label for="visit">Average visit value ($)</label><input id="visit" type="number" inputmode="decimal" min="0" value="300">
+<p class="sm">Default recovery rate: 5%. This is our placeholder assumption, not a promise. Published vendor claims conflict (2-4% for automated email, 28-40% for phone outreach; industry estimates from sellers), so change it to what you believe.</p>
+</div>
+<div class="result" aria-live="polite"><span class="sm">Potential recovered revenue</span><strong id="out">$6,000</strong><span class="sm" id="eq">Example: 400 × 5% × $300 = $6,000</span></div>
+</div></div></section>
+
+<section id="pricing"><div class="wrap">
+<h2>Pricing</h2>
+<div class="cols c3">
+<div class="card"><h3>Setup</h3><p>$0 for the first 90 days (founding clients). Standard $750 one-time, credited against your first recoveries.</p></div>
+<div class="card"><h3>Per recovered client</h3><ul class="clean"><li>$75 for an injectables, facial or laser session</li><li>$150 for packages and memberships</li><li>$250 for high-ticket plans</li></ul></div>
+<div class="card"><h3>Monthly cap</h3><p>$3,000.</p></div>
+</div>
+<p style="margin-top:20px">Invoiced monthly, only for attended visits verified in your booking data. A recovered client is a booked and attended appointment within 90 days of outreach.</p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+<h2>Guarantee</h2>
+<p>Zero recoveries in 90 days means you owe $0. You keep the full Lapse Autopsy report anyway.</p>
+</div></section>
+
+<section id="faq"><div class="wrap">
+<h2>FAQ</h2>
+<details><summary>We already send promos.</summary><p>Discounts teach clients to wait for deals. We fix the reason they left first.</p></details>
+<details><summary>Is this a lot of work?</summary><p>You send an export and approve fixes. We run the rest.</p></details>
+<details><summary>Will you spam my clients?</summary><p>No. Sends are capped, opt-outs are honored, and you approve every message.</p></details>
+<details><summary>What if a reason can't be fixed?</summary><p>Those clients score low and we skip them. You never pay for them.</p></details>
+</div></section>
+
+<section id="audit" class="alt"><div class="wrap">
+<h2>Get my free Lost Client Audit</h2>
+<p>Send a client export. In 48 hours you get your lapsed count, estimated revenue left on the table, top 3 lapse reasons, and your 20 most recoverable clients. Free, no obligation.</p>
+<p><a class="btn" href="autopsy/">Run it yourself now</a> <span style="display:block;margin-top:8px;font-size:14px">Prefer to see it today? Open the Lapse Autopsy tool, load your client export, and get your ranked win-back list in minutes. Your client list stays in your browser.</span></p>
+<form id="form" class="card" style="max-width:520px" novalidate method="POST">
+<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+<label for="name">Name</label><input id="name" name="name" autocomplete="name" required>
+<label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required>
+<label for="clinic">Clinic name</label><input id="clinic" name="clinic" autocomplete="organization">
+<button class="btn" type="submit">Get my free Lost Client Audit</button>
+<div id="msg" role="status" hidden></div>
+<p class="sm" style="margin:10px 0 0;font-size:13px">We use Formspree to receive this form and only use your details to reply about your audit.</p>
+</form>
+</div></section>
+</main>
+<footer><div class="wrap"><p class="sm" style="margin:0">FixFirst. Vendor figures on this page are industry estimates from sellers, not promises.</p></div></footer>
+<script>
+{
+  const FORM_ENDPOINT = '';
+  const $ = id => document.getElementById(id);
+  const fmt = n => n.toLocaleString('en-US', {style:'currency', currency:'USD', maximumFractionDigits:0});
+  const calc = () => {
+    const l = Math.max(0, parseFloat($('lapsed').value) || 0);
+    const r = Math.max(0, parseFloat($('rate').value) || 0);
+    const v = Math.max(0, parseFloat($('visit').value) || 0);
+    const t = l * (r / 100) * v;
+    $('out').textContent = fmt(t);
+    $('eq').textContent = l + ' × ' + r + '% × ' + fmt(v) + ' = ' + fmt(t);
+  };
+  ['lapsed', 'rate', 'visit'].forEach(id => $(id).addEventListener('input', calc));
+  calc();
+  $('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target;
+    const m = $('msg');
+    if (!f.checkValidity()) { f.reportValidity(); return; }
+    m.hidden = false;
+    if (!FORM_ENDPOINT) { m.textContent = 'Requests open shortly. Please check back soon.'; return; }
+    const b = f.querySelector('button[type=submit]');
+    b.disabled = true; m.textContent = 'Sending...';
+    fetch(FORM_ENDPOINT, {method: 'POST', body: new FormData(f), headers: {Accept: 'application/json'}})
+      .then(r => {
+        if (r.ok) { f.reset(); m.textContent = 'Thanks! Your request is in. We will email you within one business day.'; }
+        else { m.textContent = 'Sorry, that did not go through. Please try again in a minute.'; }
+      })
+      .catch(() => { m.textContent = 'Network problem: your request was not sent. Please try again.'; })
+      .finally(() => { b.disabled = false; });
+  });
+  $('theme').addEventListener('click', () => {
+    const root = document.documentElement;
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+  });
+}
+</script>
+</body>
+</html>
