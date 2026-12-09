@@ -72,6 +72,13 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
 .aib{display:inline-block;font-size:12px;font-weight:600;padding:0 6px;border-radius:6px;border:1px solid var(--brand);color:var(--brand);background:transparent}
 #aibar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
 #aibar[hidden]{display:none}
+#gate[hidden]{display:none}
+#gate{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:12px;z-index:50}
+#gate .box{background:var(--surf);color:var(--ink);border:1px solid var(--line);border-radius:12px;max-width:520px;width:100%;max-height:90vh;overflow:auto;padding:16px}
+#gate label.chk{display:flex;gap:10px;align-items:flex-start;min-height:44px;margin:10px 0}
+#gate input[type=checkbox]{width:24px;height:24px;flex:none}
+#gate pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.4 ui-monospace,Consolas,monospace;background:var(--bg,transparent);border:1px solid var(--line);border-radius:8px;padding:8px;margin:8px 0}
+#gate a{color:var(--brand);cursor:pointer;text-decoration:underline;display:inline-block;min-height:44px;line-height:44px}
 @media(max-width:760px){.main{grid-template-columns:1fr}}
 @media(max-width:420px){.stat b{font-size:24px}}
 @media(prefers-reduced-motion:no-preference){.track i{transition:width .35s ease}}
@@ -81,10 +88,10 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
 <p class="lead">Load a client export. Each client inactive 6+ months gets a suggested lapse reason from their notes and reviews, a recoverability score out of 100 and a fix-first message. You confirm the reason and the fix; contact 60+ first.</p>
 <div class="load">
 <label class="file">Load client CSV<input type="file" id="csv" accept=".csv,text/csv,text/plain"></label>
-<button class="ghost" id="sample">Reload sample</button>
+<button class="ghost" id="sample">Reload sample</button> <button class="ghost" id="wipe">Clear all data</button> <span class="note" id="wipemsg" role="status"></span>
 <label class="note" for="spa">Spa name</label><input id="spa" value="Lumen Aesthetics" style="font:16px Figtree,sans-serif;min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--surf);color:var(--ink);padding:0 10px;width:13em">
 </div>
-<p class="note" id="src">Showing 14 sample clients (fictional) so the board opens working. Client data stays in the browser, except that when you click "Suggest reasons with AI", only the notes text (no names or contact details) is sent to Claude to suggest reasons.</p>
+<p class="note" id="src">Showing 14 sample clients (fictional) so the board opens working. Client data stays in the browser, except that when you click "Suggest reasons with AI", only the notes text, with names, contact details, dates and addresses redacted first, is sent to Claude to suggest reasons. Spas that are HIPAA covered entities should not use the AI button.</p>
 <div class="stats" id="stats"></div>
 <div class="mix" id="mix" role="img" aria-label="Reason mix"></div>
 <div class="legend" id="legend"></div>
@@ -93,15 +100,20 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
 <div class="bhead"><h2 style="margin:0">Ranked cases</h2>
 <select id="filt" aria-label="Filter by reason"><option value="">All reasons</option></select></div>
 <div id="aibar" hidden><button class="ghost" id="aibtn">Suggest reasons with AI</button><span class="note" id="aimsg" role="status" aria-live="polite"></span></div>
+<div id="gate" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="gt"><h2 id="gt" style="margin-top:0">Before sending notes to Claude</h2>
+<p class="note">There is no business associate agreement (BAA) with Claude through this page. Only redacted note text is sent: names, emails, phone numbers, dates, URLs, addresses and long numbers are replaced with [redacted], and each note is cut to 400 characters. Redaction is automatic and can miss things. HIPAA-covered spas should not use this button.</p>
+<label class="chk"><input type="checkbox" id="gchk"><span>I confirm this spa is not a HIPAA covered entity, or these notes contain no health information</span></label>
+<a id="gprev" role="button" tabindex="0">Preview what will be sent</a><pre id="gpre" hidden></pre>
+<div class="acts"><button id="gok" disabled>Send redacted notes</button><button class="ghost" id="gno">Cancel</button></div></div></div>
 <div id="list"></div>
 </section>
 <aside class="case" id="case" aria-live="polite"></aside>
 </div>
 <details><summary>Paste CSV instead, and the columns it reads</summary>
-<p class="note">Headers are matched loosely. <b>name</b> (or client, first_name), <b>last_visit</b> (date), <b>visits</b>, <b>spend</b> (lifetime $), <b>email</b>, <b>phone</b>, <b>consent</b> (yes/no), <b>notes</b> (review, ticket or front-desk notes; several note columns are joined), optional <b>provider</b>. Clients seen in the last 6 months are not lapsed and are left out.</p>
-<textarea id="paste" spellcheck="false" placeholder="name,last_visit,visits,spend,email,phone,consent,notes"></textarea>
+<p class="note">Headers are matched loosely. <b>name</b> (or client, first_name), <b>last_visit</b> (date), <b>visits</b>, <b>spend</b> (lifetime $), <b>email</b>, <b>phone</b>, <b>consent</b> (legacy y/n flag: counts as "claimed, no written proof" and never unlocks SMS), <b>sms_consent_date</b> and <b>sms_consent_source</b> (both needed for SMS, e.g. intake form, web form, keyword JOIN), <b>email_consent</b> (y/n; email is allowed unless n), <b>opt_out</b> (y/n or a date; blocks all drafts), <b>state</b> (FL and OK are flagged), <b>notes</b> (review, ticket or front-desk notes; several note columns are joined), optional <b>provider</b>. Clients seen in the last 6 months are not lapsed and are left out.</p>
+<textarea id="paste" spellcheck="false" placeholder="name,last_visit,visits,spend,email,phone,sms_consent_date,sms_consent_source,email_consent,opt_out,state,notes"></textarea>
 <div class="acts"><button id="usepaste">Use pasted rows</button><span id="perr" class="err"></span></div>
-<p class="note">Score rules (Product Spec): prior visits 5 each up to 25; recency 25 if lapsed 6 to 9 months, 15 if 9 to 15, 5 if longer; lifetime spend up to 20 (scaled so $2,000 or more earns 20, an assumption to tune); reason fix +20 if fixed and verified, +10 if fixable, 0 if not; consent and a valid email or phone +10. Reason suggestions come from keywords in the notes; the owner confirms each one.</p>
+<p class="note">Score rules (Product Spec): prior visits 5 each up to 25; recency 25 if lapsed 6 to 9 months, 15 if 9 to 15, 5 if longer; lifetime spend up to 20 (scaled so $2,000 or more earns 20, an assumption to tune); reason fix +20 if fixed and verified, +10 if fixable, 0 if not; +10 only if at least one channel is allowed (SMS needs written consent date and source, a valid phone and no opt-out; email needs a valid address, no opt-out and email_consent not n). Email drafts need your spa postal address in place of {spa_address}. Reason suggestions come from keywords in the notes; the owner confirms each one.</p>
 </details>
 </div>
 <script>
@@ -128,21 +140,21 @@ function store(){try{localStorage.setItem("ff-autopsy",JSON.stringify(saved))}ca
 function today(){const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
 function ago(days){const d=new Date(today()-days*DAY);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 const SAMPLE=()=>[
-["name","last_visit","visits","spend","email","phone","consent","notes","provider"],
-["Dana Whitfield",ago(230),6,"2140","dana.w@example.com","555-0142","yes","Review: Love the results but I could never get an evening appointment, always on hold.",""],
-["Priya Nair",ago(250),4,"1650","priya@example.com","","yes","Ticket: my injector Sam left the practice, not sure who to see now.","Dr. Elena Ruiz"],
-["Marcus Bell",ago(300),2,"780","marcus.b@example.com","555-0187","yes","Said the package price was too much compared to the place across town.",""],
-["Hannah Cole",ago(210),5,"1980","","555-0119","yes","Finished her laser series in spring. No reminder sent.",""],
-["Sofia Alvarez",ago(410),3,"1120","sofia.a@example.com","555-0170","yes","Review (2 stars): receptionist was rude when I asked to reschedule.",""],
-["Grace Kim",ago(195),1,"420","grace.k@example.com","","yes","Filler looked uneven, not happy with the result.",""],
-["Leah Turner",ago(520),7,"3200","leah.t@example.com","555-0133","yes","Moved across town for a new job, commute too far.",""],
-["Owen Price",ago(260),1,"350","owen.p@example.com","","no","",""],
-["Nadia Hassan",ago(330),3,"990","nadia.h@example.com","555-0165","yes","Couldn't get a weekend slot for two months.",""],
-["Chloe Martin",ago(180),2,"610","chloe.m@example.com","555-0101","yes","Botox wore off fast, felt like no difference.",""],
-["Ruth Okafor",ago(600),4,"1430","","","yes","Never called back about rescheduling.",""],
-["Isabel Moreno",ago(240),8,"4100","isabel.m@example.com","555-0158","yes","Membership series complete. Asked about maintenance.",""],
-["Tom Reyes",ago(90),3,"880","tom.r@example.com","555-0122","yes","Active client.",""],
-["Ava Brooks",ago(275),2,"540","ava.b@example.com","555-0109","yes","Too expensive after the intro offer ended.",""]];
+["name","last_visit","visits","spend","email","phone","consent","sms_consent_date","sms_consent_source","email_consent","opt_out","state","notes","provider"],
+["Dana Whitfield",ago(230),6,"2140","dana.w@example.com","555-0142","",ago(700),"intake form","y","","TX","Review: Love the results but I could never get an evening appointment, always on hold.",""],
+["Priya Nair",ago(250),4,"1650","priya@example.com","555-0176","",ago(520),"web form","y","","CA","Ticket: my injector Sam left the practice, not sure who to see now.","Dr. Elena Ruiz"],
+["Marcus Bell",ago(300),2,"780","marcus.b@example.com","555-0187","yes","","","","","NY","Said the package price was too much compared to the place across town.",""],
+["Hannah Cole",ago(210),5,"1980","","555-0119","",ago(640),"keyword JOIN","","","FL","Finished her laser series in spring. No reminder sent.",""],
+["Sofia Alvarez",ago(410),3,"1120","sofia.a@example.com","555-0170","","","","y","","CA","Review (2 stars): receptionist was rude when I asked to reschedule.",""],
+["Grace Kim",ago(195),1,"420","grace.k@example.com","555-0131","",ago(400),"web form","y","y","WA","Filler looked uneven, not happy with the result.",""],
+["Leah Turner",ago(520),7,"3200","leah.t@example.com","555-0133","",ago(900),"intake form","y","","OK","Moved across town for a new job, commute too far.",""],
+["Owen Price",ago(260),1,"350","owen.p@example.com","","no","","","n","","TX","",""],
+["Nadia Hassan",ago(330),3,"990","nadia.h@example.com","555-0165","",ago(500),"keyword JOIN","y","","IL","Couldn't get a weekend slot for two months.",""],
+["Chloe Martin",ago(180),2,"610","chloe.m@example.com","555-0101","","","","y","","CO","Botox wore off fast, felt like no difference.",""],
+["Ruth Okafor",ago(600),4,"1430","","555-0145","yes","","","","","GA","Never called back about rescheduling.",""],
+["Isabel Moreno",ago(240),8,"4100","isabel.m@example.com","555-0158","",ago(800),"intake form","y","","AZ","Membership series complete. Asked about maintenance.",""],
+["Tom Reyes",ago(90),3,"880","tom.r@example.com","555-0122","",ago(300),"web form","y","","TX","Active client.",""],
+["Ava Brooks",ago(275),2,"540","ava.b@example.com","555-0109","",ago(450),"web form","y",ago(40),"NC","Too expensive after the intro offer ended.",""]];
 
 function parseCSV(t){const rows=[];let row=[],f="",q=false;
 for(let i=0;i<t.length;i++){const c=t[i];
@@ -155,22 +167,27 @@ function build(rows){
 if(rows.length<2)throw new Error("No data rows found.");
 const h=rows[0].map(x=>x.trim().toLowerCase());
 const ix={name:pick(h,["name","client","client name","first_name","full name"]),last:pick(h,["last_visit","last visit","last_appointment","last appointment","last seen","last_seen"]),
-visits:pick(h,["visits","visit_count","visit count","appointments","total visits"]),spend:pick(h,["spend","lifetime_spend","lifetime spend","total_spent","total spent","revenue","ltv"]),
-email:pick(h,["email","e-mail"]),phone:pick(h,["phone","mobile","cell"]),consent:pick(h,["consent","opt_in","opt in","marketing consent","sms consent"]),prov:pick(h,["provider","new provider"])};
+visits:pick(h,["visits","visit_count","visit count","appointments","total visits"]),spend:pick(h,["spend","total_spend","total spend","lifetime_spend","lifetime spend","total_spent","total spent","revenue","ltv"]),
+email:pick(h,["email","e-mail"]),phone:pick(h,["phone","mobile","cell"]),consent:pick(h,["consent","opt_in","opt in","marketing consent","sms consent"]),prov:pick(h,["provider","new provider"]),sd:pick(h,["sms_consent_date","sms consent date","consent_date","consent date"]),ss:pick(h,["sms_consent_source","sms consent source","consent_source","consent source"]),ec:pick(h,["email_consent","email consent"]),oo:pick(h,["opt_out","opt out","optout","unsubscribed","do_not_contact"]),st:pick(h,["state","st"])};
 const notes=h.map((x,i)=>/note|review|ticket|feedback|comment/.test(x)?i:-1).filter(i=>i>=0);
 if(ix.name<0||ix.last<0)throw new Error("Need at least a name column and a last_visit column.");
-const now=today(),out=[];
+const now=today(),out=[];let bad=0;
 for(const r of rows.slice(1)){
 const name=(r[ix.name]||"").trim();if(!name)continue;
 const lv=new Date((r[ix.last]||"").trim()+(/^\d{4}-\d{2}-\d{2}$/.test((r[ix.last]||"").trim())?"T00:00":""));
-if(isNaN(lv))continue;
+if(isNaN(lv)||lv>now){bad++;continue}
 const months=(now-lv)/DAY/30.44;if(months<6)continue;
 const note=notes.map(i=>r[i]||"").filter(Boolean).join(" ").trim();
 const email=ix.email>=0?(r[ix.email]||"").trim():"",phone=ix.phone>=0?(r[ix.phone]||"").trim():"";
-const cons=ix.consent>=0?/^(y|yes|true|1|opt.?in)/i.test((r[ix.consent]||"").trim()):false;
+const g=k=>ix[k]>=0?(r[ix[k]]||"").trim():"",NO=/^(n|no|none|false|0|-|n\/a|na)$/i;
+const cons=/^(y|yes|true|1|opt.?in)/i.test(g("consent"));
+const sdv=g("sd"),ssv=g("ss"),ecv=g("ec"),oov=g("oo");
+const smsDate=sdv&&!isNaN(new Date(sdv))?sdv:"",smsSrc=ssv&&!NO.test(ssv)?ssv:"";
+const emailConsent=/^(n|no|false|0|opt.?out)/i.test(ecv)?"n":/^(y|yes|true|1)/i.test(ecv)?"y":"";
+const optOut=!!oov&&!NO.test(oov),stv=g("st").toUpperCase().slice(0,2);
 out.push({name,last:lv,months,visits:Math.max(0,parseInt(r[ix.visits])||0),spend:Math.max(0,parseFloat(String(r[ix.spend]||"").replace(/[$,]/g,""))||0),
-email,phone,consent:cons,note,provider:ix.prov>=0?(r[ix.prov]||"").trim():""})}
-return out}
+email,phone,legacy:cons,smsDate,smsSrc,emailConsent,optOut,state:stv,note,provider:ix.prov>=0?(r[ix.prov]||"").trim():""})}
+out.bad=bad;return out}
 
 function suggest(note){const t=note.toLowerCase();let best=null,hits=0,word="";
 for(const r of REASONS){for(const k of r.kw){if(t.includes(k)){const n=r.kw.filter(x=>t.includes(x)).length;if(n>hits){best=r;hits=n;word=k}}}}
@@ -179,23 +196,33 @@ return best?{id:best.id,word}:{id:"unknown",word:""}}
 function keyOf(c){return c.name.toLowerCase()+"|"+c.last.getTime()}
 function state(c){const s=saved[keyOf(c)]||{};const sug=suggest(c.note);
 const ai=!s.reason&&s.ai&&R[s.ai.reason]?s.ai:null;const rid=s.reason||(ai?ai.reason:sug.id);
-return{reason:rid,fix:s.fix||(rid==="unknown"?"no":"fixable"),msg:s.msg,sug,ai}}
+return{reason:rid,fix:s.fix||(rid==="unknown"?"no":"fixable"),msg:s.msg,emsg:s.emsg,sug,ai}}
+function chan(c){
+const pv=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c.email),pp=c.phone.replace(/\D/g,"").length>=7,proof=!!(c.smsDate&&c.smsSrc);
+const sms=proof&&pp&&!c.optOut,email=pv&&!c.optOut&&c.emailConsent!=="n";
+const sr=sms?"":c.optOut?"Opted out":!proof?(c.legacy?"Consent claimed, no written proof":"No written SMS consent on file"):"No valid phone number";
+const er=email?"":c.optOut?"Opted out":c.emailConsent==="n"?"Email consent declined":"No valid email";
+const label=sms&&email?"SMS + email":sms?"SMS":email?"Email only":"Do not contact";
+const block=sms?"":email?sr:(c.optOut?"Opted out":sr+"; "+er);
+return{sms,email,label,sr,er,block,any:sms||email,claimed:c.legacy&&!proof&&!c.optOut,none:!c.legacy&&!proof&&!c.optOut,quiet:c.state==="FL"||c.state==="OK"}}
 function score(c){const st=state(c);
 const v=Math.min(25,c.visits*5),m=c.months,rec=m<9?25:m<15?15:5,sp=Math.round(Math.min(20,c.spend/2000*20));
-const fx=FIX.find(f=>f[0]===st.fix)[2];const validEmail=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c.email),validPhone=c.phone.replace(/\D/g,"").length>=7;
-const ct=c.consent&&(validEmail||validPhone)?10:0;
+const fx=FIX.find(f=>f[0]===st.fix)[2];
+const ct=chan(c).any?10:0;
 return{v,rec,sp,fx,ct,total:v+rec+sp+fx+ct,st}}
 function first(n){return n.split(/\s+/)[0]}
 function draft(c,st){const r=R[st.reason];const spa=$("spa").value.trim()||"our clinic";
 return"Hi "+first(c.name)+", it's "+spa+". "+r.msg.replace("{provider}",c.provider||"Our new provider")+" If you'd like to come back, reply here and we'll find you a time. Reply STOP to opt out."}
 
-function load(rows,label){clients=build(rows);sel=0;$("src").textContent=label;render()}
+function emailDraft(c,st){const r=R[st.reason];const spa=$("spa").value.trim()||"our clinic";
+return"Subject: A note from "+spa+"\n\nHi "+first(c.name)+", it's "+spa+". "+r.msg.replace("{provider}",c.provider||"Our new provider")+" If you'd like to come back, reply to this email and we'll find you a time.\n\nThis is a marketing message from "+spa+".\n{spa_address}\nTo stop getting emails from "+spa+", click unsubscribe or reply UNSUBSCRIBE."}
+function load(rows,label){clients=build(rows);aiOK=false;sel=0;$("src").textContent=label+(clients.bad?" "+clients.bad+" row"+(clients.bad>1?"s":"")+" skipped: last_visit date not readable.":"");render()}
 function ranked(){const f=$("filt").value;return clients.map(c=>({c,s:score(c)})).filter(x=>!f||x.s.st.reason===f).sort((a,b)=>b.s.total-a.s.total||b.c.spend-a.c.spend)}
 
 function render(){
 const all=clients.map(c=>({c,s:score(c)}));
 const hot=all.filter(x=>x.s.total>=60);
-$("stats").innerHTML=[[all.length,"lapsed 6+ months"],[hot.length,"score 60+, contact first"],[money(hot.reduce((a,x)=>a+x.c.spend/Math.max(1,x.c.visits),0)),"if each 60+ client returns once (their avg visit)"],[all.filter(x=>!x.c.consent).length,"no marketing consent"]]
+$("stats").innerHTML=[[all.length,"lapsed 6+ months"],[hot.length,"score 60+, contact first"],[money(hot.reduce((a,x)=>a+x.c.spend/Math.max(1,x.c.visits),0)),"if each 60+ client returns once (their avg visit)"],[all.filter(x=>chan(x.c).sms).length,"SMS-eligible"],[all.filter(x=>!chan(x.c).sms&&chan(x.c).email).length,"Email-only"],[all.filter(x=>!chan(x.c).any).length,"Do not contact"],[all.filter(x=>chan(x.c).claimed).length,"Consent claimed, no written proof"],[all.filter(x=>chan(x.c).none).length,"No consent"],[all.filter(x=>x.c.optOut).length,"Opted out"]]
 .map(([b,s])=>`<div class="stat"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
 const counts=REASONS.map(r=>({r,n:all.filter(x=>x.s.st.reason===r.id).length})).filter(x=>x.n);
 $("mix").innerHTML=counts.map(x=>`<i style="width:${x.n/Math.max(1,all.length)*100}%;background:${x.r.c}" title="${esc(x.r.name)}: ${x.n}"></i>`).join("");
@@ -209,12 +236,12 @@ if(sel>=list.length)sel=0;
 $("list").innerHTML=list.map((x,i)=>{const r=R[x.s.st.reason];
 return`<button class="row${i===sel?" on":""}" data-i="${i}"><span class="nm">${esc(x.c.name)}</span><span class="sc">${x.s.total}</span>
 <span><span class="track"><i style="width:${x.s.total}%"></i><u title="Contact first: 60+"></u></span>
-<span class="meta"><span class="tag" style="background:${r.c}">${esc(r.name)}</span>${x.s.st.ai?`<span class="aib" title="Suggested by AI">AI</span>`:""}<span>${Math.round(x.c.months)} mo ago</span><span>${x.c.visits} visits</span><span>${money(x.c.spend)}</span></span></span></button>`}).join("");
+<span class="meta"><span class="tag" style="background:${r.c}">${esc(r.name)}</span>${x.s.st.ai?`<span class="aib" title="Suggested by AI">AI</span>`:""}<span>${esc(chan(x.c).label)}</span>${chan(x.c).quiet?`<span title="Stricter state texting rules">${esc(x.c.state)}: check rules</span>`:""}<span>${Math.round(x.c.months)} mo ago</span><span>${x.c.visits} visits</span><span>${money(x.c.spend)}</span></span></span></button>`}).join("");
 renderCase(list[sel])}
 
-function renderCase(x){const c=x.c,s=x.s,st=s.st,r=R[st.reason];const msg=st.msg??draft(c,st);
+function renderCase(x){const c=x.c,s=x.s,st=s.st,r=R[st.reason];const ch=chan(c),msg=st.msg??draft(c,st),emsg=st.emsg??emailDraft(c,st);
 $("case").innerHTML=`<h2>${esc(c.name)} <span class="big" style="float:right;color:${s.total>=60?"var(--accent)":"var(--ink)"}">${s.total}</span></h2>
-<p class="note">Last visit ${esc(c.last.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}))} · ${c.consent?"consented":"no consent: do not message"}${c.email?" · "+esc(c.email):""}${c.phone?" · "+esc(c.phone):""}</p>
+<p class="note">Last visit ${esc(c.last.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}))} · ${esc(ch.label)}${ch.any?"":": "+esc(ch.block)}${c.state?" · "+esc(c.state):""}${c.email?" · "+esc(c.email):""}${c.phone?" · "+esc(c.phone):""}</p>
 ${c.note?`<div class="why"><q>${esc(c.note)}</q>${st.sug.word?`<br><span class="note">Suggested <b>${esc(R[st.sug.id].name)}</b> from “${esc(st.sug.word)}”. Confirm or change it.</span>`:`<br><span class="note">No reason found in the notes.</span>`}</div>`:`<div class="why note">No notes or reviews for this client: reason unknown until asked.</div>`}
 ${st.ai?`<div class="why"><span class="aib">AI</span> <span id="aiwhy" class="note"></span><br><span class="note">AI suggestion (${esc(st.ai.confidence)} confidence). Change the reason below to override.</span></div>`:""}
 <label for="rsn">Lapse reason</label><select id="rsn">${REASONS.map(o=>`<option value="${o.id}"${o.id===st.reason?" selected":""}>${esc(o.name)}</option>`).join("")}</select>
@@ -224,41 +251,89 @@ ${st.ai?`<div class="why"><span class="aib">AI</span> <span id="aiwhy" class="no
 <tr><td>Recency (${Math.round(c.months)} months lapsed)</td><td>${s.rec}</td></tr>
 <tr><td>Lifetime spend (${money(c.spend)})</td><td>${s.sp}</td></tr>
 <tr><td>Reason fix</td><td>${s.fx}</td></tr>
-<tr><td>Consent and valid contact</td><td>${s.ct}</td></tr>
+<tr><td>At least one channel allowed</td><td>${s.ct}</td></tr>
 <tr><td><b>Recoverability</b>${s.total>=60?" · contact first":""}</td><td>${s.total} / 100</td></tr></tbody></table>
-<label for="msg">Fix-first message${c.consent?"":" (no consent: keep for when they opt in)"}</label><textarea id="msg">${esc(msg)}</textarea>
-<div class="acts"><button id="cpm">Copy message</button><button class="ghost" id="redraft">Redraft from reason</button><button class="ghost" id="cpa">Copy ranked list (CSV)</button><span id="ok"></span></div>
+${ch.sms?`<label for="msg">SMS draft</label><textarea id="msg">${esc(msg)}</textarea>
+<p class="note">FixFirst policy: send 11am–8pm in the client's local time (stricter than the federal 8am–9pm; FL/OK have their own rules).${ch.quiet?` <b class="err">${esc(c.state)}: state rules are stricter, check before sending.</b>`:""}</p>`:`<div class="why"><b>No SMS draft.</b> ${esc(ch.sr)}.</div>`}
+${ch.email?`<label for="emsg">Email draft</label><textarea id="emsg">${esc(emsg)}</textarea>`:`<div class="why"><b>No email draft.</b> ${esc(ch.er)}.</div>`}
+${ch.any?"":`<div class="why err">Do not contact: ${esc(ch.block)}.</div>`}
+<div class="acts">${ch.sms?`<button id="cpm">Copy SMS</button>`:""}${ch.email?`<button class="ghost" id="cpe">Copy email</button>`:""}<button class="ghost" id="redraft">Redraft from reason</button><button class="ghost" id="cpa">Copy ranked list (CSV)</button><span id="ok"></span></div>
 <p class="note">Send only after the fix is in place, so the message is true.</p>`;
 if(st.ai)$("aiwhy").textContent=st.ai.why;
 const k=keyOf(c),put=p=>{saved[k]={...(saved[k]||{}),...p};store()};
-$("rsn").onchange=e=>{put({reason:e.target.value,msg:undefined});render()};
+$("rsn").onchange=e=>{put({reason:e.target.value,msg:undefined,emsg:undefined});render()};
 $("fx").onchange=e=>{put({fix:e.target.value});render()};
-$("msg").oninput=e=>put({msg:e.target.value});
-$("redraft").onclick=()=>{put({msg:undefined});render()};
-$("cpm").onclick=()=>copy($("msg").value,"Message copied");
+if($("msg"))$("msg").oninput=e=>put({msg:e.target.value});
+if($("emsg"))$("emsg").oninput=e=>put({emsg:e.target.value});
+$("redraft").onclick=()=>{put({msg:undefined,emsg:undefined});render()};
+if($("cpm"))$("cpm").onclick=()=>copy($("msg").value,"SMS copied");
+if($("cpe"))$("cpe").onclick=()=>copy($("emsg").value,"Email copied");
 $("cpa").onclick=()=>copy(csvOut(),"Ranked list copied")}
 
 function csvOut(){const q=v=>{v=String(v??"");return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
-return[["rank","name","score","reason","fix","months_lapsed","visits","spend","consent","email","phone","message"].join(",")]
-.concat(ranked().map((x,i)=>[i+1,x.c.name,x.s.total,R[x.s.st.reason].name,x.s.st.fix,Math.round(x.c.months),x.c.visits,x.c.spend,x.c.consent?"yes":"no",x.c.email,x.c.phone,x.s.st.msg??draft(x.c,x.s.st)].map(q).join(","))).join("\n")}
+return[["rank","name","score","reason","fix","months_lapsed","visits","spend","consent_flag","email","phone","state","channel","block_reason","message"].join(",")]
+.concat(ranked().map((x,i)=>[i+1,x.c.name,x.s.total,R[x.s.st.reason].name,x.s.st.fix,Math.round(x.c.months),x.c.visits,x.c.spend,x.c.legacy?"yes":"no",x.c.email,x.c.phone,x.c.state,chan(x.c).label,chan(x.c).block,chan(x.c).sms?(x.s.st.msg??draft(x.c,x.s.st)):chan(x.c).email?(x.s.st.emsg??emailDraft(x.c,x.s.st)):""].map(q).join(","))).join("\n")}
 async function copy(t,msg){try{await navigator.clipboard.writeText(t);$("ok").textContent=msg}catch(e){$("ok").textContent="Copy was blocked; select the text and copy it"}}
 
 $("list").addEventListener("click",e=>{const b=e.target.closest(".row");if(!b)return;sel=+b.dataset.i;render();if(innerWidth<760)$("case").scrollIntoView({behavior:"smooth",block:"start"})});
 $("filt").onchange=()=>{sel=0;render()};
 $("spa").oninput=()=>render();
-$("sample").onclick=()=>{load(SAMPLE().map(r=>r.map(String)),"Showing 14 sample clients (fictional) so the board opens working. Client data stays in the browser, except that when you click \"Suggest reasons with AI\", only the notes text (no names or contact details) is sent to Claude to suggest reasons.")};
-$("csv").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{load(parseCSV(await f.text()),`Loaded ${f.name}. Client data stays in the browser unless you click "Suggest reasons with AI", which sends only notes text.`)}catch(err){$("src").innerHTML=`<span class="err">${esc(err.message)}</span>`}};
-$("usepaste").onclick=()=>{try{load(parseCSV($("paste").value),"Loaded pasted rows. Client data stays in the browser unless you click \"Suggest reasons with AI\", which sends only notes text.");$("perr").textContent=""}catch(err){$("perr").textContent=err.message}};
+$("wipe").onclick=()=>{try{localStorage.removeItem("ff-autopsy");localStorage.removeItem("ff-ai-ok")}catch(e){}load(SAMPLE().map(r=>r.map(String)),"All saved client edits were cleared from this browser. Showing sample clients. Delete exported files and the original export within 30 days after the engagement ends.");$("wipemsg").textContent="Cleared."};
+$("sample").onclick=()=>{load(SAMPLE().map(r=>r.map(String)),"Showing 14 sample clients (fictional) so the board opens working. Client data stays in the browser, except that when you click \"Suggest reasons with AI\", only the notes text, with names, contact details, dates and addresses redacted first, is sent to Claude to suggest reasons. Spas that are HIPAA covered entities should not use the AI button.")};
+$("csv").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{load(parseCSV(await f.text()),`Loaded ${f.name}. Client data stays in the browser unless you click "Suggest reasons with AI", which sends only redacted notes text. HIPAA-covered spas should not use the AI button.`)}catch(err){$("src").innerHTML=`<span class="err">${esc(err.message)}</span>`}};
+$("usepaste").onclick=()=>{try{load(parseCSV($("paste").value),"Loaded pasted rows. Client data stays in the browser unless you click \"Suggest reasons with AI\", which sends only redacted notes text. HIPAA-covered spas should not use the AI button.");$("perr").textContent=""}catch(err){$("perr").textContent=err.message}};
 load(SAMPLE().map(r=>r.map(String)),$("src").textContent);
 
 /* AI-assisted reason tagging: capability "sample"; only called from a button click */
 let sampleFn=null,aiBusy=false;
 const aiMsg=t=>{$("aimsg").textContent=t};
 (async()=>{try{if(!window.claude||!window.claude.use)return;const f=await window.claude.use("sample");if(typeof f==="function"&&f.json){sampleFn=f;$("aibar").hidden=false}}catch(e){}})();
+const esc2=t=>t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+function redact(text,client){
+let t=String(text||"");const R0="[redacted]";
+const rx=(re)=>{t=t.replace(re,R0)};
+rx(/[\w.+'-]+@[\w-]+(\.[\w-]+)+/g);
+rx(/\b(?:https?:\/\/|www\.)\S+/gi);
+rx(/\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|net|org|io|co|us|info|biz)\b(?:\/\S*)?/gi);
+const M="(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)";
+rx(new RegExp("\\b"+M+"\\.?\\s+\\d{1,2}(?:st|nd|rd|th)?(?:,?\\s+\\d{2,4})?\\b","gi"));
+rx(new RegExp("\\b\\d{1,2}(?:st|nd|rd|th)?\\s+(?:of\\s+)?"+M+"\\.?(?:,?\\s+\\d{2,4})?\\b","gi"));
+rx(new RegExp("\\b"+M+"\\.?,?\\s+\\d{4}\\b","gi"));
+rx(/\b\d{4}[-\/.]\d{1,2}[-\/.]\d{1,2}\b/g);
+rx(/\b\d{1,2}[-\/.]\d{1,2}[-\/.]\d{2,4}\b/g);
+rx(/\b\d{1,2}[\/]\d{1,2}\b/g);
+rx(/(?:\+?\d{1,2}[\s.-]?)?(?:\(\d{3}\)|\b\d{3})[\s.-]?\d{3}[\s.-]?\d{4}\b/g);
+rx(/\b\d{3}[\s.-]\d{4}\b/g);
+rx(/\b\d{1,6}\s+(?:[A-Za-z0-9.'-]+\s+){1,3}(?:street|st|avenue|ave|road|rd|boulevard|blvd|lane|ln|drive|dr|court|ct|way|place|pl|parkway|pkwy|circle|cir|highway|hwy)\b\.?(?:,?\s+(?:apt|suite|ste|unit|#)\s*\w+)?/gi);
+rx(/\b(?:p\.?o\.?\s*box)\s*\d+/gi);
+rx(/\b(?:dr|doctor|nurse|np|rn|pa|md|miss|mrs|mr|ms)\.?\s+[A-Z][a-z]+(?:\s+[A-Z][a-z]+)?/g);
+rx(/\b\d{5,}\b/g);
+const parts=new Set(),add=v=>{String(v||"").split(/[\s,.;'()\-]+/).forEach(w=>{if(w.length>=2&&!/^(dr|mr|mrs|ms|np|rn|md|pa)$/i.test(w))parts.add(w)})};
+if(client){add(client.name);add(client.provider)}
+for(const c of clients){add(c.name);add(c.provider)}
+const full=[client&&client.name,client&&client.provider].concat(clients.flatMap(c=>[c.name,c.provider])).filter(v=>v&&String(v).trim().length>1).map(v=>String(v).trim());
+for(const v of [...new Set(full)].sort((a,b)=>b.length-a.length))t=t.replace(new RegExp("(^|[^\\w])"+esc2(v)+"(?![\\w])","gi"),(m,a)=>a+R0);
+const ws=[...parts].filter(w=>w.length>=2).sort((a,b)=>b.length-a.length);
+if(ws.length)t=t.replace(new RegExp("(^|[^\\w])(?:"+ws.map(esc2).join("|")+")(?![\\w])","gi"),(m,a)=>a+R0);
+return t.replace(/(\[redacted\][\s,]*){2,}/g,R0+" ").trim().slice(0,400)}
+const sentNotes=()=>clients.map(c=>redact(c.note,c)).filter(Boolean);
+var aiOK=false; /* consent is per loaded file: load() resets it */
+function askGate(){return new Promise(res=>{
+if(aiOK)return res(true);
+const g=$("gate"),k=$("gchk"),ok=$("gok"),pre=$("gpre"),opener=document.activeElement;
+k.checked=false;ok.disabled=true;pre.hidden=true;pre.textContent="";g.hidden=false;k.focus();
+const close=v=>{g.hidden=true;k.onchange=ok.onclick=$("gno").onclick=$("gprev").onclick=$("gprev").onkeydown=g.onkeydown=null;if(opener&&opener.focus)opener.focus();res(v)};
+const prev=()=>{const n=sentNotes().slice(0,3);pre.textContent=n.length?n.map((x,i)=>(i+1)+". "+x).join("\n"):"(no notes to send)";pre.hidden=false};
+k.onchange=()=>{ok.disabled=!k.checked};
+ok.onclick=()=>{if(!k.checked)return;aiOK=true;close(true)};
+$("gno").onclick=()=>close(false);
+$("gprev").onclick=prev;$("gprev").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();prev()}};
+g.onkeydown=e=>{if(e.key==="Escape")close(false)}})}
 $("aibtn").onclick=async()=>{
 if(!sampleFn||aiBusy)return;aiBusy=true;$("aibtn").disabled=true;
+if(!await askGate()){aiBusy=false;$("aibtn").disabled=false;return}
 const names=REASONS.map(r=>r.name),byName=Object.fromEntries(REASONS.map(r=>[r.name,r.id]));
-const items=clients.map((c,i)=>({id:i,notes:c.note})).filter(x=>x.notes);
+const items=clients.map((c,i)=>({id:i,notes:redact(c.note,c)})).filter(x=>x.notes);
 let done=0,applied=0,stop=false;
 try{
 if(!items.length)aiMsg("No notes to tag; those clients stay Unknown.");
