@@ -40,6 +40,8 @@ section{padding:clamp(64px,9vw,120px) 0}
 .skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--surf);color:var(--ink);padding:12px 16px;border-radius:8px}
 .skip:focus{top:12px}
 main:focus{outline:none}
+/* focus ring must contrast with dark and accent bands (WCAG 1.4.11) */
+.deep :focus-visible,header.dark :focus-visible{outline-color:#ff8fa2}.deep #form :focus-visible{outline-color:var(--focus)}.redband :focus-visible{outline-color:var(--on-accent)}
 
 /* header */
 header{position:fixed;inset:0 0 auto;z-index:10;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:color-mix(in srgb,var(--paper) 72%,transparent)}
@@ -507,16 +509,18 @@ h2.book{font-size:clamp(36px,5.6vw,80px)}
     const gy0 = mobile ? H * 0.62 : H * 0.36;
     const R = rand(7), hr = hero.getBoundingClientRect();
     const keep = [...hero.querySelectorAll('.hero-copy,.hero-side')].map(el => el.getBoundingClientRect()).filter(b => b.width)
-      .map(b => ({l: b.left - hr.left - 40, t: b.top - hr.top - 40, r: b.right - hr.left + 40, b: b.bottom - hr.top + 40}));
-    const free = (x, y) => !keep.some(k => x > k.l && x < k.r && y > k.t && y < k.b);
+      .map(b => ({l: b.left - hr.left, t: b.top - hr.top, r: b.right - hr.left, b: b.bottom - hr.top}));
+    // m = how far a tile reaches from its centre (size, perspective, bobbing), so it never swings over the copy
+    const free = (x, y, m) => !keep.some(k => x > k.l - m && x < k.r + m && y > k.t - m && y < k.b + m);
     const kinds = ['ink', 'ink', 'ink', 'paper', 'paper', 'ink', 'accent'];
     tiles = Array.from({length: n}, (_, i) => {
       let bx = 0, by = 0;
-      for (let k = 0; k < 60; k++) { bx = W * (0.03 + R() * 0.94); by = H * (0.1 + R() * 0.84); if (free(bx, by)) break; }
-      if (!free(bx, by)) by = H * (0.9 + R() * 0.08); // no room beside the copy (phones): sit in the bottom strip
+      const s = (mobile ? 20 : 30) + R() * (mobile ? 12 : 20), m = s * 1.3 + 14;
+      for (let k = 0; k < 60; k++) { bx = W * (0.03 + R() * 0.94); by = H * (0.1 + R() * 0.84); if (free(bx, by, m)) break; }
+      if (!free(bx, by, m)) by = H * (0.9 + R() * 0.08); // no room beside the copy (phones): sit in the bottom strip
       return {
         bx, by, z: R() * 420 - 120,
-        s: (mobile ? 20 : 30) + R() * (mobile ? 12 : 20), rx: R() * 6.28, ry: R() * 6.28, rz: R() * 6.28,
+        s, rx: R() * 6.28, ry: R() * 6.28, rz: R() * 6.28,
         vx: (R() - .5) * .5, vy: (R() - .5) * .6, vz: (R() - .5) * .3, ph: R() * 6.28, kind: kinds[i % kinds.length], glyph: i % 5,
         gx: gx0 + (i % cols) * cell, gy: gy0 + Math.floor(i / cols) * cell, gs: cell * 0.36, ox: 0, oy: 0, booked: false, bump: 0, order: R()
       };
@@ -767,7 +771,7 @@ h2.book{font-size:clamp(36px,5.6vw,80px)}
     const html = document.documentElement, sb = html.style.scrollBehavior; html.style.scrollBehavior = 'auto';
     id === 'top' ? scrollTo(0, 0) : target.scrollIntoView(); html.style.scrollBehavior = sb;
     history.replaceState(null, '', '#' + id);
-    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    if (target.tabIndex < 0 && !target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1'); // never pull a link or button out of the tab order
     target.focus({preventScroll: true}); tick();
     await wait(220); wipe.classList.remove('label');
     delay(W / 2, H, .38); wipe.classList.remove('cover');
