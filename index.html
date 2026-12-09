@@ -14,250 +14,202 @@
 <meta property="og:image:alt" content="FixFirst: Find out why your clients left. Fix it. Then win them back. $0 setup, 90-day guarantee, pay per client back.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="FixFirst is a pay-per-recovered-client win-back service for med spas and clinics. It diagnoses why each lapsed client stopped booking, fixes the cause with your approval, then reaches out with proof. The page includes a live recovery calculator, pricing, a 90-day guarantee, and a free Lost Client Audit request form.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Figtree:wght@400;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@1&display=swap">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c8324f'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B6F64'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23EEF0F6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Public+Sans:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
-:root{--paper:#edece8;--surf:#f8f7f4;--ink:#0c0e0e;--mute:#4a5150;--line:#cfcdc7;--accent:#c8324f;--on-accent:#fff;--deep:#0f2b2a;--on-deep:#eef2f0;--deep-mute:#a9bdb9;--focus:#c8324f;
---tile-ink:#16191a;--tile-paper:#f4f3ef;
---display:"Unbounded","Arial Black",system-ui,sans-serif;--sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#0b0d0d;--surf:#141818;--ink:#f0efeb;--mute:#a7b0ae;--line:#2a3030;--accent:#ff5f7a;--on-accent:#140608;--deep:#0f2726;--focus:#ff8fa2;--tile-ink:#232829;--tile-paper:#e9e8e3}}
-:root[data-theme=dark]{--paper:#0b0d0d;--surf:#141818;--ink:#f0efeb;--mute:#a7b0ae;--line:#2a3030;--accent:#ff5f7a;--on-accent:#140608;--deep:#0f2726;--focus:#ff8fa2;--tile-ink:#232829;--tile-paper:#e9e8e3}
+/* FixFirst: the clinic's own booking book (Bricolage Grotesque + Public Sans: plain zeros for prices). Bold moment = the hero week. Everything else quiet. */
+:root{--paper:#EEF0F6;--card:#FFFFFF;--soft:#E2E4EF;--ink:#1E1B3A;--mute:#4F4C6B;--line:#CFD1E1;--teal:#0B6F64;--teal-ink:#FFFFFF;--hl:#F2E35B;--hl-ink:#1E1B3A;--band:#1E1B3A;--on-band:#EEF0F6;--focus:#0B6F64;
+--display:'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif;--body:'Public Sans',ui-sans-serif,system-ui,sans-serif;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#15132B;--card:#1F1C3A;--soft:#2A2750;--ink:#ECEBF6;--mute:#B4B1CF;--line:#3A3764;--teal:#5BD1C0;--teal-ink:#0A1F1C;--band:#0C0B1E;--on-band:#ECEBF6;--focus:#5BD1C0;color-scheme:dark}}
+:root[data-theme=dark]{--paper:#15132B;--card:#1F1C3A;--soft:#2A2750;--ink:#ECEBF6;--mute:#B4B1CF;--line:#3A3764;--teal:#5BD1C0;--teal-ink:#0A1F1C;--band:#0C0B1E;--on-band:#ECEBF6;--focus:#5BD1C0;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);overflow-x:clip}
-h1,h2{font-family:var(--display);font-weight:700;text-transform:uppercase;line-height:1.02;letter-spacing:-.02em;margin:0 0 20px}
-h1{font-size:clamp(30px,4.6vw,60px)}
-h2{font-size:clamp(26px,3.6vw,46px)}
-h3{font:600 18px/1.35 var(--sans);margin:0 0 8px}
-p{margin:0 0 14px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.6 var(--body);-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.sm{font-size:14px;color:var(--mute)}
-.tag{font:500 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--mute);margin:0 0 18px;display:block}
+p{margin:0 0 1em;max-width:62ch}
+h1,h2,h3{font-family:var(--display);margin:0;font-weight:750;letter-spacing:-.015em;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(34px,4.4vw,58px);font-variation-settings:"wdth" 82;margin-bottom:.45em}
+h3{font-size:22px;font-variation-settings:"wdth" 92;line-height:1.2;margin-bottom:.35em}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+section{padding:clamp(72px,10vw,128px) 0}
+.sm{font-size:15px;color:var(--mute)}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
-section{padding:clamp(64px,9vw,120px) 0}
-.skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--surf);color:var(--ink);padding:12px 16px;border-radius:8px}
+.skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:8px;text-decoration:none}
 .skip:focus{top:12px}
 main:focus{outline:none}
-/* focus ring must contrast with dark and accent bands (WCAG 1.4.11) */
-.deep :focus-visible,header.dark :focus-visible{outline-color:#ff8fa2}.deep #form :focus-visible{outline-color:var(--focus)}.redband :focus-visible{outline-color:var(--on-accent)}
 
 /* header */
-header{position:fixed;inset:0 0 auto;z-index:10;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:color-mix(in srgb,var(--paper) 72%,transparent)}
-nav{display:flex;align-items:center;gap:6px;min-height:68px}
-.logo{display:inline-flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;font:700 17px var(--display);letter-spacing:-.02em;min-height:44px}
-.logo i{width:22px;height:22px;border-radius:5px;background:var(--accent);display:grid;place-items:center}
-.logo i::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--paper)}
-nav a.l{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;text-decoration:none;min-height:44px;padding:0 12px;display:none;align-items:center;gap:6px}
-nav a.l b{font-weight:500;color:var(--mute)}
-nav a.l:hover{color:var(--accent)}
-@media(min-width:900px){nav a.l{display:inline-flex}}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:22px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;font:800 22px var(--display);font-variation-settings:"wdth" 85;text-decoration:none;margin-right:auto}
+.logo i{width:26px;height:26px;border-radius:7px;background:var(--teal);display:grid;place-items:center}
+.logo i::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--paper)}
+nav a.l{display:none;text-decoration:none;font-size:16px;padding:8px 2px;border-bottom:2px solid transparent;transition:border-color .2s}
+nav a.l:hover{border-bottom-color:var(--teal)}
+@media(min-width:900px){nav a.l{display:inline-block}}
+.tt{min-height:44px;min-width:44px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;cursor:pointer;font:400 15px var(--body);padding:0 14px}
 @media(max-width:520px){.tt{display:none}}
-.tt{min-height:40px;min-width:44px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;cursor:pointer;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:0 14px}
 
-/* pill buttons with a round arrow */
-.btn,.pill{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 8px 0 22px;border:0;border-radius:999px;background:var(--ink);color:var(--paper);font:600 16px/1 var(--sans);text-decoration:none;cursor:pointer;transition:transform .25s,background .25s}
-.btn::after,.pill::after{content:"→";display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--paper);color:var(--ink);font-size:17px;transition:transform .25s}
-.btn:hover,.pill:hover{transform:translateY(-2px)}
-.btn:hover::after,.pill:hover::after{transform:rotate(-45deg)}
-.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
-.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}.btn:disabled::after{transform:none}input:disabled{opacity:.6;cursor:not-allowed}
-.btn.ghost::after{background:var(--ink);color:var(--paper)}
-.btn.small{min-height:40px;font-size:14px;padding-left:16px}
-.btn.small::after{width:28px;height:28px;font-size:14px}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border:2px solid var(--teal);border-radius:12px;background:var(--teal);color:var(--teal-ink);font:700 17px var(--body);text-decoration:none;cursor:pointer;transition:transform .18s,box-shadow .18s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 0 -2px color-mix(in srgb,var(--teal) 35%,transparent)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.small{min-height:44px;padding:0 16px;font-size:15px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 
 /* hero */
-.hero{position:relative;min-height:100svh;padding:110px 0 0;display:flex;flex-direction:column;overflow:hidden}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
-.hero .wrap{position:relative;z-index:3;display:grid;gap:28px;flex:1;width:100%}
-@media(min-width:900px){.hero .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-content:start;padding-top:4vh}}
-.hero-copy{max-width:560px;align-self:start;padding:18px 18px 18px 0;border-radius:18px}
-.hero p.sub{color:var(--mute);max-width:470px;font-size:18px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.hero-side p{display:none}
-.cta-mid{margin-top:22px}
-@media(min-width:900px){.hero-side{display:block;justify-self:end;max-width:300px;text-align:left}}
-.big-stats{display:flex;flex-wrap:wrap;gap:20px 28px;margin-bottom:14px}
-.big-stats b{display:block;font:500 54px/1 var(--display);letter-spacing:-.04em}
-.big-stats span{font:500 10px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--mute);display:block;margin-top:8px;max-width:120px}
-@media(max-width:899px){.big-stats{flex-wrap:nowrap;gap:12px}.big-stats>div{flex:1}.big-stats b{font-size:clamp(20px,6.6vw,30px);white-space:nowrap}.big-stats span{font-size:9px;margin-top:4px}}
-@media(min-width:900px){.hero-side p{display:block;font-size:14px;color:var(--mute)}}
-.wordmark{position:relative;z-index:1;font:700 min(18.4vw,300px)/.8 var(--display);letter-spacing:-.06em;text-transform:uppercase;text-align:center;margin:0;padding:0 0 2vw;white-space:nowrap;user-select:none;color:var(--ink)}
-.hint{position:relative;z-index:3;display:flex;justify-content:space-between;gap:12px;font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--mute);padding:0 clamp(18px,4vw,40px) 18px}
-.hint i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:1px}
-@media(max-width:600px),(hover:none){.hint{display:none}}
+.hero{padding:clamp(40px,6vw,80px) 0 clamp(56px,7vw,96px)}
+.hero .wrap{display:grid;gap:clamp(36px,5vw,64px);align-items:start}
+@media(min-width:980px){.hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start}.hero .week{margin-top:12px}.hero .slot{height:60px}}
+h1{font-size:clamp(46px,6.2vw,88px);font-weight:800;line-height:.93;letter-spacing:-.025em}
+/* the headline widens line by line: clients coming back into the book */
+h1 span{display:block}
+h1 .w1{font-variation-settings:"wdth" 75}
+h1 .w2{font-variation-settings:"wdth" 87}
+h1 .w3{font-variation-settings:"wdth" 100}
+.lede{font-size:clamp(18px,1.5vw,21px);margin-top:26px;max-width:34em}
+.offer{margin:34px 0 0;padding:0;display:grid;border-top:1px solid var(--line);max-width:560px}
+.offer div{display:grid;grid-template-columns:9.5em 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.offer dt{font-weight:700}
+.offer dd{margin:0;color:var(--mute)}
+@media(max-width:600px){.offer div{grid-template-columns:6.5em 1fr}}
 
-/* sections */
-.deep{background:var(--deep);color:var(--on-deep)}
-.deep .tag,.deep .sm{color:var(--deep-mute)}
-.deep .btn{background:var(--on-deep);color:var(--deep)}
-.deep .btn::after{background:var(--deep);color:var(--on-deep)}
-.deep .btn.ghost{background:transparent;color:var(--on-deep);box-shadow:inset 0 0 0 1.5px var(--on-deep)}
-.deep .btn.ghost::after{background:var(--on-deep);color:var(--deep)}
-.redband{background:var(--accent);color:var(--on-accent)}
-.redband .tag{color:inherit;opacity:1}
-.statement{font:500 clamp(22px,2.6vw,34px)/1.3 var(--sans);max-width:900px}
-.split{display:grid;gap:40px}
-@media(min-width:860px){.split{grid-template-columns:1.2fr .8fr;align-items:end}}
-.huge{font:700 clamp(64px,10vw,150px)/.9 var(--display);letter-spacing:-.05em;display:block}
-.huge small{font-size:.32em;letter-spacing:-.02em;color:var(--deep-mute)}
-.steps{display:grid;gap:2px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+/* the week */
+.week{margin:0;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(14px,2vw,24px);box-shadow:0 1px 0 var(--line),0 24px 48px -32px color-mix(in srgb,var(--ink) 45%,transparent)}
+.week-top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-bottom:14px}
+.week-top b{font:750 20px var(--display);font-variation-settings:"wdth" 88}
+.week-top span{font-size:14px;color:var(--mute)}
+.wk{display:grid;grid-template-columns:2.9em repeat(6,minmax(0,1fr));gap:6px}
+.wk-h{font-size:13px;font-weight:700;text-align:center;color:var(--mute);padding-bottom:2px}
+.wk-t{font-size:12px;color:var(--mute);align-self:center;text-align:right;padding-right:4px}
+.slot{height:52px;border-radius:9px;display:block}
+.booked{background:var(--soft)}
+.open{border:1px solid var(--soft)}
+.gap{position:relative;border:1.5px dashed var(--ink);background:linear-gradient(var(--hl),var(--hl)) no-repeat left/0% 100%;color:var(--ink);font:700 13px/1.1 var(--body);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;width:100%;transition:background-size .5s cubic-bezier(.3,.7,.2,1),border-color .2s}
+.gap .st{font-weight:400;font-size:11px;color:var(--mute)}
+.gap .st::after{content:attr(data-m)}
+.gap:hover{border-style:solid}
+.gap[aria-pressed=true]{background-size:100% 100%;border-style:solid;border-color:var(--ink);color:var(--hl-ink)}
+.gap[aria-pressed=true] .st{color:var(--hl-ink)}
+.gap[aria-pressed=true] .st::after{content:"Back"}
+.wk-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 18px;margin-top:16px;font-size:15px}
+.wk-foot p{margin:0}
+.key{display:flex;gap:14px;font-size:13px;color:var(--mute)}
+.key i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+.week figcaption{margin-top:10px}
+@media(max-width:480px){.slot{height:46px}.gap .st{display:none}.wk{gap:4px;grid-template-columns:2.4em repeat(6,minmax(0,1fr))}}
+
+/* story */
+.story{background:var(--card);border-block:1px solid var(--line)}
+.story .wrap{display:grid;gap:48px}
+@media(min-width:900px){.story .wrap{grid-template-columns:1.1fr .9fr;align-items:start}}
+.note{font-size:15px;color:var(--mute);margin-bottom:28px}
+.tl{list-style:none;margin:0;padding:0;counter-reset:s}
+.tl li{position:relative;padding:0 0 28px 44px;counter-increment:s}
+.tl li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;border:2px solid var(--teal);color:var(--teal);font:700 14px/24px var(--body);text-align:center}
+.tl li::after{content:"";position:absolute;left:13px;top:32px;bottom:4px;width:2px;background:var(--line)}
+.tl li:last-child::after{display:none}
+.tl p{margin:0;color:var(--mute)}
+.client{position:sticky;top:100px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px}
+.client-top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.client-top i{width:44px;height:44px;border-radius:50%;background:var(--teal);color:var(--teal-ink);display:grid;place-items:center;font:700 15px var(--body);font-style:normal}
+.client-top b{display:block}
+.client-top span{font-size:14px;color:var(--mute)}
+.client dl{margin:0}
+.client dl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:16px}
+.client dd{margin:0;font-weight:700;text-align:right}
+.client .msg{margin:14px 0;padding:14px 16px;background:var(--card);border-radius:14px 14px 14px 4px;font-size:16px;line-height:1.5}
+.client .paid dd{background:var(--hl);color:var(--hl-ink);padding:0 6px;border-radius:4px}
+
+/* problem + chart */
+.split{display:grid;gap:44px}
+@media(min-width:900px){.split{grid-template-columns:1.1fr .9fr;align-items:center}}
+.statement{font-size:clamp(20px,1.8vw,24px);line-height:1.5}
+.bars{margin:0}
+.bars figcaption{font-weight:700;margin-bottom:16px}
+.bar{display:grid;grid-template-columns:8.5em 1fr;gap:4px 14px;align-items:center;margin-bottom:16px}
+.bar span{font-size:16px}
+.bar div{height:14px;background:var(--soft);border-radius:4px;overflow:hidden}
+.bar div i{display:block;height:100%;width:var(--v);background:var(--teal);border-radius:0 4px 4px 0}
+.bar b{grid-column:2;font:750 28px/1 var(--display)}
+
+/* steps */
+.steps{list-style:none;padding:0;margin:40px 0 0;display:grid;gap:28px;counter-reset:n}
 @media(min-width:760px){.steps{grid-template-columns:repeat(4,1fr)}}
-.steps>div{background:var(--surf);padding:28px 24px 30px;transition:background .3s}
-.steps>div:hover{background:var(--paper)}
-.steps .n{font:700 42px/1 var(--display);color:var(--accent);display:block;margin-bottom:28px;letter-spacing:-.04em}
-.cols{display:grid;gap:16px}
-@media(min-width:760px){.cols.c3{grid-template-columns:repeat(3,1fr)}}
-.card{background:var(--surf);border:1px solid var(--line);border-radius:22px;padding:28px}
-.price b{font:700 46px/1 var(--display);letter-spacing:-.04em;display:block;margin:6px 0 14px}
-table{width:100%;border-collapse:collapse}
-th,td{text-align:left;padding:20px 8px;border-bottom:1px solid var(--line);vertical-align:top;font-size:18px}
-th{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
-td:last-child{font-weight:600}
-td:last-child::before{content:"● ";color:var(--accent)}
-blockquote{margin:0;font:500 clamp(22px,3vw,38px)/1.25 var(--display);letter-spacing:-.02em;max-width:980px}
-blockquote::before{content:"“";display:block;font-size:2.6em;line-height:.6;color:var(--accent);margin-bottom:10px}
-.calc{display:grid;gap:22px}
+.steps li{counter-increment:n;border-top:2px solid var(--ink);padding-top:18px}
+.steps li::before{content:"Step " counter(n);display:block;font-size:15px;color:var(--teal);font-weight:700;margin-bottom:8px}
+.steps p{margin:0;color:var(--mute);font-size:17px}
+
+/* compare + message */
+.compare{display:grid;gap:44px}
+@media(min-width:900px){.compare{grid-template-columns:1.3fr .7fr;align-items:end}}
+table{width:100%;border-collapse:collapse;font-size:17px}
+th{text-align:left;font-weight:700;padding:12px 14px 12px 0;border-bottom:2px solid var(--ink)}
+td{padding:14px 14px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{color:var(--mute)}
+td:last-child{font-weight:700}
+.phone{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:22px 18px}
+.phone p.sm{margin-bottom:12px}
+.bubble{background:var(--soft);border-radius:18px 18px 18px 4px;padding:14px 16px;font-size:17px;line-height:1.5;margin:0}
+
+/* calculator */
+.calc-sec{background:var(--card);border-block:1px solid var(--line)}
+.calc{display:grid;gap:24px;margin-top:28px}
 @media(min-width:860px){.calc{grid-template-columns:1fr 1fr}}
-.deep .card{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12);color:var(--on-deep)}
-label{display:block;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
-input{width:100%;min-height:52px;padding:0 16px;border:1.5px solid var(--mute);border-radius:14px;background:var(--paper);color:var(--ink);font:400 17px var(--sans);margin-bottom:18px}
-.deep input{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.35);color:var(--on-deep)}
-.result{border-radius:22px;padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;background:var(--accent);color:var(--on-accent);min-height:280px}
-.result strong{font:700 clamp(44px,6vw,84px)/1 var(--display);letter-spacing:-.04em;word-break:break-word}
-.result .sm{color:inherit;opacity:.85}
-ul.clean{list-style:none;padding:0;margin:0}
-ul.clean li{padding:10px 0;border-bottom:1px solid var(--line)}
-ul.clean li:last-child{border:0}
+.inputs{display:grid;gap:6px;align-content:start}
+label{font-weight:700;font-size:16px;margin-top:12px}
+input{font:400 18px var(--body);color:var(--ink);background:var(--paper);border:1.5px solid var(--mute);border-radius:10px;min-height:52px;padding:0 14px;width:100%}
+input:focus-visible{border-color:var(--focus)}
+input:disabled{opacity:.6;cursor:not-allowed}
+.result{background:var(--band);color:var(--on-band);border-radius:20px;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:10px;justify-content:center}
+.result .sm{color:color-mix(in srgb,var(--on-band) 80%,transparent)}
+.result strong{font:800 clamp(48px,6vw,80px)/1 var(--display);font-variation-settings:"wdth" 80}
+.result :focus-visible{outline-color:var(--hl)}
+.cta-mid{margin:22px 0 0}
+
+/* pricing */
+.tiers{list-style:none;margin:28px 0;padding:0;border-top:2px solid var(--ink)}
+.tiers li{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
+.t-name{font-size:19px}
+.t-name small{display:block;color:var(--mute);font-size:15px}
+.tiers b{font:800 36px var(--display);font-variation-settings:"wdth" 85;white-space:nowrap}
+.cols{display:grid;gap:18px}
+@media(min-width:760px){.cols{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.card h3{font:700 18px var(--body);letter-spacing:0}
+.card .big{display:block;font:800 44px/1.1 var(--display);font-variation-settings:"wdth" 85;margin:4px 0 8px}
+.card p{margin:0;color:var(--mute)}
+
+/* guarantee band */
+.band{background:var(--band);color:var(--on-band)}
+.band h2{max-width:16em}
+.band p{color:color-mix(in srgb,var(--on-band) 82%,transparent)}
+.band .btn{background:var(--on-band);border-color:var(--on-band);color:var(--band)}
+.band :focus-visible{outline-color:var(--hl)}
+
+/* faq */
 details{border-bottom:1px solid var(--line)}
-details:first-of-type{border-top:1px solid var(--line)}
-summary{min-height:64px;padding:16px 0;font:600 20px var(--sans);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none}
+details:first-of-type{border-top:2px solid var(--ink)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font:700 19px var(--body)}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font:500 26px var(--display);color:var(--accent);transition:transform .25s}
+summary::after{content:"+";font:400 26px/1 var(--display);color:var(--teal);transition:transform .2s}
 details[open] summary::after{transform:rotate(45deg)}
-details p{margin:0 0 20px;color:var(--mute);max-width:720px}
-#audit .split{align-items:start}
-#form{max-width:520px}
-.deep #form{background:var(--paper);color:var(--ink);border:0}
-#msg{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--surf);border:1px solid var(--accent);color:var(--ink)}
-footer{padding:36px 0;background:var(--deep);color:var(--deep-mute);border-top:1px solid rgba(255,255,255,.08)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.06em}
-/* transitions: soft colour seams, page thread, tile wipe, active tab */
-:root{--seam:clamp(44px,6.5vw,96px)}
-.deep{background:linear-gradient(var(--from,var(--paper)),var(--deep) var(--seam),var(--deep) calc(100% - var(--seam)),var(--to,var(--paper)))}
-@supports (background:linear-gradient(in oklab,red,blue)){.deep{background:linear-gradient(in oklab,var(--from,var(--paper)),var(--deep) var(--seam),var(--deep) calc(100% - var(--seam)),var(--to,var(--paper)))}}
-.redband{background:linear-gradient(var(--paper),var(--accent) var(--seam),var(--accent) calc(100% - var(--seam)),var(--paper))}
-@supports (background:linear-gradient(in oklab,red,blue)){.redband{background:linear-gradient(in oklab,var(--paper),var(--accent) var(--seam),var(--accent) calc(100% - var(--seam)),var(--paper))}}
-#audit{--to:var(--deep)}
-main{position:relative;overflow-x:clip}
-main>section>.wrap{position:relative;z-index:1}
-.thread{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:0;overflow:visible}
-.thread .track{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:2 7;stroke-linecap:round}
-.deep .thread .track{stroke:rgba(255,255,255,.2)}
-.thread .run{fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round}
-.thread rect{fill:var(--paper);stroke:var(--accent);stroke-width:2;transition:fill .4s,transform .5s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:center}
-.thread rect.lit{fill:var(--accent);transform:rotate(45deg) scale(1.25)}
-.thread rect:not(.lit){transform:rotate(45deg)}
-nav{position:relative}
-nav .ind{position:absolute;bottom:12px;height:2px;border-radius:2px;background:var(--accent);left:0;width:0;opacity:0;transition:left .45s cubic-bezier(.6,0,.2,1),width .45s cubic-bezier(.6,0,.2,1),opacity .3s}
-nav a.l.on{color:var(--accent)}
-nav a.l.on b{color:inherit}
-.wordmark span{display:inline-block;will-change:transform}
-#wipe{position:fixed;inset:0;z-index:40;display:grid;visibility:hidden;pointer-events:none}
-#wipe.on{visibility:visible;pointer-events:auto}
-#wipe i{background:var(--deep);transform:scale(0) rotate(-60deg);border-radius:28%;transition:transform .46s cubic-bezier(.75,0,.2,1),border-radius .46s;transition-delay:var(--d,0s)}
-#wipe i.a{background:var(--accent)}
-#wipe.cover i{transform:scale(1.04) rotate(0);border-radius:0}
-#wipe b{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;color:var(--on-deep);font:700 clamp(34px,7vw,96px)/.95 var(--display);letter-spacing:-.04em;text-transform:uppercase;text-align:center;padding:0 20px;opacity:0;transform:translateY(24px);transition:opacity .3s,transform .5s cubic-bezier(.2,.8,.2,1)}
-#wipe b small{font:500 13px var(--mono);letter-spacing:.14em;color:var(--deep-mute)}
-#wipe.label b{opacity:1;transform:none}
-/* step-inside: serif accents, scroll story, marquee, word reveal, sideways steps, tier rows, closing wordmark */
-em.s{font-family:"Instrument Serif",Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em;font-size:1.12em;line-height:.9;color:var(--accent)}
-.deep em.s,.story em.s{color:#ff8fa2}
-.story{background:linear-gradient(var(--paper),var(--deep) var(--seam));color:var(--on-deep);padding:0;position:relative}
-.story .tag{color:var(--deep-mute)}
-.story .ex{text-transform:none;letter-spacing:0;opacity:.85}
-.story-pin{position:relative;z-index:1;padding:clamp(70px,9vw,120px) 0}
-.hz-pin{position:relative;z-index:1}
-header{transition:background .4s,color .4s}
-header.dark{background:color-mix(in srgb,var(--deep) 80%,transparent);color:var(--on-deep)}
-header.dark nav a.l b{color:var(--deep-mute)}
-header.dark nav a.l.on{color:#ff8fa2}
-header.dark .tt{color:inherit;border-color:rgba(255,255,255,.25)}
-header.dark .btn{background:var(--on-deep);color:var(--deep)}
-header.dark .btn::after{background:var(--deep);color:var(--on-deep)}
-.story-grid{display:grid;gap:clamp(20px,4vw,56px);align-items:center;width:100%}
-@media(min-width:900px){.story-grid{grid-template-columns:1fr 1fr}}
-.chapters{list-style:none;margin:0;padding:0;display:grid;gap:30px}
-.chapters h2{font-size:clamp(30px,5vw,72px);margin-bottom:14px}
-.chapters p{font-size:clamp(16px,1.5vw,20px);color:var(--deep-mute);max-width:460px}
-.motion .story{height:560vh}
-.motion .story-pin{position:sticky;top:0;height:100svh;display:flex;align-items:center;overflow:hidden;padding:68px 0 0}
-.motion .chapters{gap:0}
-.motion .chapters li{grid-area:1/1;opacity:0;transform:translateY(34px);filter:blur(8px);transition:opacity .55s,transform .75s cubic-bezier(.2,.8,.2,1),filter .55s;pointer-events:none}
-.motion .chapters li.on{opacity:1;transform:none;filter:none;pointer-events:auto}
-.story-stage{position:relative;display:grid;place-items:center}
-.story-stage::before{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(var(--accent),transparent 65%);opacity:.28;filter:blur(30px)}
-.ccard{position:relative;width:min(100%,410px);background:var(--surf);color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 40px 90px rgba(0,0,0,.4);transform:perspective(1100px) rotateY(-14deg) rotateX(6deg);transition:transform .9s cubic-bezier(.2,.8,.2,1),filter .7s,opacity .7s}
-.ccard.k1:not(.k2){transform:perspective(1100px) rotateY(12deg) rotateX(10deg) translateZ(-170px);filter:grayscale(1);opacity:.72}
-.ccard.k5{transform:perspective(1100px) scale(1.03)}
-.cc-top{display:flex;gap:12px;align-items:center}
-.cc-top i{flex:none;width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font:500 13px var(--mono);font-style:normal}
-.cc-top b{display:block;font-size:17px}.cc-top span{font-size:13px;color:var(--mute)}
-.chip{margin-left:auto;font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;font-style:normal;padding:7px 11px;border-radius:99px;background:#1f7a53;color:#fff;white-space:nowrap;transition:background .5s}
-.k1:not(.k2) .chip{background:var(--mute)}.k2 .chip{background:var(--ink);color:var(--paper)}.k5 .chip{background:var(--accent);color:var(--on-accent)}
-.cc-cal{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin:18px 0 6px}
-.cc-cal i{aspect-ratio:1;border-radius:4px;background:color-mix(in srgb,var(--ink) 9%,transparent);transition:background .5s,box-shadow .5s}
-.cc-cal i.busy{background:color-mix(in srgb,var(--ink) 32%,transparent)}
-.cc-cal i:nth-child(3){background:var(--accent)}
-.ccard.k1 .cc-cal i:nth-child(n+4):not(.busy){background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
-.ccard.k5 .cc-cal i:nth-child(41){background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)}
-.cc-row,.cc-msg{max-height:0;opacity:0;overflow:hidden;padding:0;transition:max-height .6s,opacity .5s,padding .6s,margin .6s}
-.cc-row{display:flex;justify-content:space-between;gap:12px;font-size:14px;border-top:1px solid var(--line)}
-.cc-row span{color:var(--mute)}
-.k2 .r-reason,.k3 .r-fix,.k5 .r-paid{max-height:64px;opacity:1;padding:11px 0}
-.cc-msg{font-size:14px;line-height:1.45;background:var(--paper);border-radius:14px;border-left:3px solid var(--accent)}
-.k4 .cc-msg{max-height:150px;opacity:1;padding:12px 14px;margin:10px 0 4px}
-.story-bar{display:none}
-.motion .story-bar{display:block;position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.08)}
-.story-bar i{display:block;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(0)}
-@media(max-width:899px){.story-stage{order:-1}.ccard{width:min(100%,330px);padding:16px}.cc-cal{margin:12px 0 4px}.motion .chapters p{font-size:15px}}
-@media(max-width:899px) and (max-height:760px){.cc-cal{display:none}}
-.marquee{overflow:hidden;background:var(--deep);color:var(--on-deep);padding:clamp(18px,2.4vw,30px) 0;border-block:1px solid rgba(255,255,255,.08)}
-.marquee>div{display:flex;width:max-content;gap:clamp(18px,2.4vw,34px);align-items:center;animation:mq 34s linear infinite;font:700 clamp(26px,4vw,58px)/1 var(--display);text-transform:uppercase;letter-spacing:-.02em;white-space:nowrap}
-.marquee .o{color:transparent;-webkit-text-stroke:1.4px var(--on-deep)}
-.marquee b{color:var(--accent);font-size:.55em}
-@keyframes mq{to{transform:translateX(-50%)}}
-#problem{--from:var(--deep)}
-.motion .words .w{opacity:.22;transition:opacity .35s}
-.motion .words .w.lit{opacity:1}
-.hz-count{display:none}
-@media(min-width:900px){
-.hz-on #how{padding:0;height:var(--hz-h,300vh)}
-.hz-on .hz-pin{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding-top:68px}
-.hz-on .hz-track{display:flex;gap:20px;width:max-content;background:none;border:0;border-radius:0;overflow:visible;margin-top:26px;will-change:transform}
-.hz-on .hz-track>div{width:min(440px,34vw);min-height:min(50vh,430px);border:1px solid var(--line);border-radius:26px;display:flex;flex-direction:column;padding:34px 32px}
-.hz-on .hz-track .n{font-size:clamp(70px,7.5vw,120px);margin-bottom:auto;padding-bottom:30px}
-.hz-on .hz-track h3{font:700 22px/1.15 var(--display);text-transform:uppercase;letter-spacing:-.02em}
-.hz-on .hz-count{display:block;position:absolute;right:max(5vw,40px);bottom:34px;font:500 12px var(--mono);letter-spacing:.1em;color:var(--mute)}
-.hz-on .hz-count b{color:var(--accent);font-weight:500}
-}
-.tiers{list-style:none;padding:0;margin:0 0 28px;border-top:1px solid var(--line)}
-.tiers li{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(12px,2vw,26px);align-items:center;padding:clamp(18px,2.4vw,30px) 8px;border-bottom:1px solid var(--line);position:relative;isolation:isolate;transition:padding .45s cubic-bezier(.6,0,.2,1),color .35s}
-.tiers li::before{content:"";position:absolute;inset:0;background:var(--ink);border-radius:16px;transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.6,0,.2,1);z-index:-1}
-.tiers li:hover{color:var(--paper);padding-inline:24px}
-.tiers li:hover::before{transform:scaleY(1)}
-.tiers .t-n{font:500 12px var(--mono);color:var(--mute)}
-.tiers li:hover .t-n{color:inherit;opacity:.6}
-.tiers .t-name{font:700 clamp(18px,2.6vw,34px)/1.12 var(--display);text-transform:uppercase;letter-spacing:-.02em}
-.tiers b{font:700 clamp(28px,4.6vw,64px)/1 var(--display);letter-spacing:-.04em}
-.tiers li:hover b,.tiers li:hover em.s{color:#ff8fa2}
-@media(min-width:760px){.cols.c2{grid-template-columns:1fr 1fr}}
-h2.book{font-size:clamp(36px,5.6vw,80px)}
-.foot-mark{font:700 min(17.4vw,300px)/.78 var(--display);letter-spacing:-.06em;text-transform:uppercase;text-align:center;margin:44px 0 -1vw;color:var(--on-deep);white-space:nowrap;overflow:hidden;user-select:none}
-.reveal{opacity:1}
-@media(prefers-reduced-motion:no-preference){.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}.js .reveal.in{opacity:1;transform:none}}
+details p{color:var(--mute);padding-bottom:12px}
+
+/* audit */
+.audit .split{align-items:start}
+#form{display:grid;gap:4px}
+#form .btn{margin-top:18px}
+#msg{margin-top:12px;font-weight:700}
+#form-notice{margin-bottom:14px}
+#form-notice a{color:var(--teal);font-weight:700}
+
+footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:15px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -265,137 +217,179 @@ h2.book{font-size:clamp(36px,5.6vw,80px)}
 <a class="skip" href="#top">Skip to content</a>
 <header><div class="wrap"><nav aria-label="Main">
 <a class="logo" href="#top"><i aria-hidden="true"></i>fixfirst</a>
-<a class="l" href="#problem"><b>01</b> Problem</a><a class="l" href="#how"><b>02</b> How it works</a><a class="l" href="#calc"><b>03</b> Calculator</a><a class="l" href="#pricing"><b>04</b> Pricing</a><a class="l" href="#faq"><b>05</b> FAQ</a>
+<a class="l" href="#how">How it works</a><a class="l" href="#calc">Calculator</a><a class="l" href="#pricing">Pricing</a><a class="l" href="#faq">FAQ</a>
 <button class="tt" id="theme" type="button" aria-label="Toggle light or dark theme">Theme</button>
 <a class="btn small" href="#audit">Free audit</a>
 </nav></div></header>
 <main id="top" tabindex="-1">
-<section class="hero" aria-label="Introduction">
-<canvas id="tiles" aria-hidden="true"></canvas>
-<div class="wrap">
-<div class="hero-copy">
-<span class="tag">(Client win-back, vol. 01)</span>
-<h1>Find out why your clients left. <em class="s">Fix it.</em> Then win them back.</h1>
-<p class="sub">FixFirst diagnoses why each lapsed client stopped booking, fixes the cause with your approval, then reaches out with proof. You pay only for clients who come back.</p>
-<div class="cta"><a class="btn" href="#audit">Get my free Lost Client Audit</a><a class="btn ghost" href="#how">How it works</a></div>
-</div>
-<div class="hero-side">
-<div class="big-stats"><div><b>$0</b><span>Setup for founding clients, first 90 days</span></div><div><b>90-day</b><span>Guarantee: no recoveries, you owe $0</span></div><div><b>$3k</b><span>Monthly cap: you never pay more</span></div></div>
-<p>Pay per recovered client: a booked and attended appointment within 90 days of outreach, verified in your booking data.</p>
-</div>
-</div>
-<p class="wordmark" aria-hidden="true">FixFirst</p>
-<div class="hint" aria-hidden="true"><span><i></i>Move your cursor. Click a tile to bring a client back.</span><span>Scroll ↓</span></div>
-</section>
 
-<section id="story" class="story" aria-label="Step inside a lost client">
-<div class="story-pin">
-<div class="wrap story-grid">
-<div class="story-text">
-<span class="tag">Step inside a lost client <span class="ex">(example client, not real data)</span></span>
-<ol class="chapters">
-<li class="on"><h2>A client, <em class="s">booked.</em></h2><p>Dana comes in for a facial in March. She means to rebook.</p></li>
-<li><h2>Then, a <em class="s">quiet gap.</em></h2><p>Weeks pass. No reminder, no rebooking prompt. Nobody notices she's gone.</p></li>
-<li><h2>A reason, <em class="s">found.</em></h2><p>The Lapse Autopsy reads her booking notes and reviews: she couldn't get a weekend slot.</p></li>
-<li><h2>The cause, <em class="s">fixed.</em></h2><p>You approve the fix: more Saturday slots and 30-second online booking.</p></li>
-<li><h2>A message, <em class="s">with proof.</em></h2><p>Dana hears about the change, not a discount. You approve the words.</p></li>
-<li><h2>A client, <em class="s">back.</em></h2><p>She books and attends. Only then do you pay: $75 for that visit.</p></li>
+<section class="hero" aria-label="Introduction"><div class="wrap">
+<div>
+<h1><span class="w1">Find out why your clients left.</span> <span class="w2">Fix it.</span> <span class="w3">Then win them back.</span></h1>
+<p class="lede">FixFirst diagnoses why each lapsed client stopped booking, fixes the cause with your approval, then reaches out with proof. You pay only for clients who come back.</p>
+<div class="cta"><a class="btn" href="#audit">Get my free Lost Client Audit</a><a class="btn ghost" href="#how">How it works</a></div>
+<dl class="offer">
+<div><dt>Setup</dt><dd>$0 for founding clients, first 90 days</dd></div>
+<div><dt>Guarantee</dt><dd>No recoveries in 90 days, you owe $0</dd></div>
+<div><dt>Monthly cap</dt><dd>$3,000. You never pay more</dd></div>
+</dl>
+<p class="sm" style="margin-top:14px">Pay per recovered client: a booked and attended appointment within 90 days of outreach, verified in your booking data.</p>
+</div>
+<figure class="week" aria-labelledby="wk-title">
+<div class="week-top"><b id="wk-title">An example week</b><span>Dashed slots are lapsed clients</span></div>
+<div class="wk">
+<span class="wk-h" aria-hidden="true"></span>
+<span class="wk-h">Mon</span>
+<span class="wk-h">Tue</span>
+<span class="wk-h">Wed</span>
+<span class="wk-h">Thu</span>
+<span class="wk-h">Fri</span>
+<span class="wk-h">Sat</span>
+<span class="wk-t">9:00</span>
+<span class="slot booked" title="Booked"></span>
+<span class="slot open" title="Open"></span>
+<button type="button" class="slot gap" aria-pressed="false" aria-label="DR, Dana R., lapsed 7 months"><span class="ini">DR</span><span class="st" data-m="7 mo"></span></button>
+<span class="slot booked" title="Booked"></span>
+<span class="slot booked" title="Booked"></span>
+<span class="slot open" title="Open"></span>
+<span class="wk-t">11:00</span>
+<span class="slot booked" title="Booked"></span>
+<span class="slot booked" title="Booked"></span>
+<span class="slot open" title="Open"></span>
+<button type="button" class="slot gap" aria-pressed="false" aria-label="MK, M.K., lapsed 9 months"><span class="ini">MK</span><span class="st" data-m="9 mo"></span></button>
+<span class="slot booked" title="Booked"></span>
+<span class="slot open" title="Open"></span>
+<span class="wk-t">1:00</span>
+<span class="slot open" title="Open"></span>
+<span class="slot booked" title="Booked"></span>
+<span class="slot booked" title="Booked"></span>
+<span class="slot booked" title="Booked"></span>
+<button type="button" class="slot gap" aria-pressed="false" aria-label="JT, J.T., lapsed 6 months"><span class="ini">JT</span><span class="st" data-m="6 mo"></span></button>
+<span class="slot open" title="Open"></span>
+<span class="wk-t">3:00</span>
+<button type="button" class="slot gap" aria-pressed="false" aria-label="AL, A.L., lapsed 11 months"><span class="ini">AL</span><span class="st" data-m="11 mo"></span></button>
+<span class="slot booked" title="Booked"></span>
+<span class="slot open" title="Open"></span>
+<span class="slot booked" title="Booked"></span>
+<span class="slot booked" title="Booked"></span>
+<button type="button" class="slot gap" aria-pressed="false" aria-label="SP, S.P., lapsed 8 months"><span class="ini">SP</span><span class="st" data-m="8 mo"></span></button>
+<span class="wk-t">5:00</span>
+<span class="slot booked" title="Booked"></span>
+<span class="slot open" title="Open"></span>
+<button type="button" class="slot gap" aria-pressed="false" aria-label="RB, R.B., lapsed 14 months"><span class="ini">RB</span><span class="st" data-m="14 mo"></span></button>
+<span class="slot open" title="Open"></span>
+<span class="slot booked" title="Booked"></span>
+<button type="button" class="slot gap" aria-pressed="false" aria-label="CN, C.N., lapsed 7 months"><span class="ini">CN</span><span class="st" data-m="7 mo"></span></button>
+</div>
+<div class="wk-foot">
+<p aria-live="polite" aria-atomic="true"><b id="wk-n">0</b> of 7 lapsed clients booked back. At $75 a visit, you'd pay <b id="wk-fee">$0</b>.</p>
+<span class="key" aria-hidden="true"><span><i style="background:var(--soft)"></i>Booked</span><span><i style="border:1.5px dashed var(--ink)"></i>Lapsed</span><span><i style="background:var(--hl);outline:1.5px solid var(--ink);outline-offset:-1.5px"></i>Back</span></span>
+</div>
+<figcaption class="sm">Fictional sample. Select a dashed slot to mark that client as back.</figcaption>
+</figure>
+</div></section>
+
+<section class="story" aria-labelledby="story-h"><div class="wrap">
+<div>
+<h2 id="story-h">One lost client, start to finish</h2>
+<p class="note">Example client, not real data.</p>
+<ol class="tl">
+<li><h3>A client, booked.</h3><p>Dana comes in for a facial in March. She means to rebook.</p></li>
+<li><h3>Then, a quiet gap.</h3><p>Weeks pass. No reminder, no rebooking prompt. Nobody notices she's gone.</p></li>
+<li><h3>A reason, found.</h3><p>The Lapse Autopsy reads her booking notes and reviews: she couldn't get a weekend slot.</p></li>
+<li><h3>The cause, fixed.</h3><p>You approve the fix: more Saturday slots and 30-second online booking.</p></li>
+<li><h3>A message, with proof.</h3><p>Dana hears about the change, not a discount. You approve the words.</p></li>
+<li><h3>A client, back.</h3><p>She books and attends. Only then do you pay: $75 for that visit.</p></li>
 </ol>
 </div>
-<div class="story-stage" aria-hidden="true">
-<div class="ccard" data-s="0">
-<div class="cc-top"><i>DR</i><div><b>Dana R.</b><span>Facial · last visit Mar 4</span></div><em class="chip">Booked</em></div>
-<div class="cc-cal"></div>
-<div class="cc-row r-reason"><span>Likely reason</span><b>No weekend slots</b></div>
-<div class="cc-row r-fix"><span>Fix approved</span><b>Saturday slots added ✓</b></div>
-<div class="cc-msg">Hi Dana, we now have Saturday slots and online booking takes about 30 seconds. Want me to hold one for you?</div>
-<div class="cc-row r-paid"><span>Booked and attended</span><b>You pay $75</b></div>
-</div>
-</div>
-</div>
-<div class="story-bar" aria-hidden="true"><i></i></div>
-</div>
-</section>
-
-<div class="marquee" aria-hidden="true"><div><span>Diagnose</span><b>✦</b><span class="o">Fix first</span><b>✦</b><span>Reach out with proof</span><b>✦</b><span class="o">Pay per recovered client</span><b>✦</b><span>Diagnose</span><b>✦</b><span class="o">Fix first</span><b>✦</b><span>Reach out with proof</span><b>✦</b><span class="o">Pay per recovered client</span><b>✦</b></div></div>
-
-<section id="problem" class="deep"><div class="wrap split">
-<div class="reveal">
-<span class="tag">01 / The problem</span>
-<h2>Most clients don't <em class="s">leave angry</em></h2>
-<p class="statement words">Nothing pulled them back: no follow-up, no rebooking prompt, a calendar that filled first. Then a generic "we miss you" email arrives months late and fixes nothing.</p>
-</div>
-<div class="reveal">
-<span class="huge"><span data-count="63">63</span>%<small> vs <span data-count="34">34</span>%</small></span>
-<p><strong>Industry estimate:</strong> top clinics rebook about 63% of clients against a 34% median.</p><p class="sm">Source: Zenoti (vendor source).</p>
-</div>
+<aside class="client" aria-label="Dana's client card">
+<div class="client-top"><i aria-hidden="true">DR</i><div><b>Dana R.</b><span>Facial, last visit Mar 4</span></div></div>
+<dl>
+<div><dt>Likely reason</dt><dd>No weekend slots</dd></div>
+<div><dt>Fix approved</dt><dd>Saturday slots added</dd></div>
+</dl>
+<p class="msg">Hi Dana, we now have Saturday slots and online booking takes about 30 seconds. Want me to hold one for you?</p>
+<dl><div class="paid"><dt>Booked and attended</dt><dd>You pay $75</dd></div></dl>
+</aside>
 </div></section>
 
-<section id="how" class="hz"><div class="hz-pin"><div class="wrap">
-<span class="tag reveal">02 / How FixFirst works</span>
-<h2 class="reveal">Four steps. <em class="s">You approve every one.</em></h2>
-<div class="steps reveal hz-track">
-<div><span class="n">01</span><h3>Autopsy</h3><p>We run it on your screen in a 15-minute screen-share, so your client file never leaves your computer. We tag each lapsed client with a likely reason, using your reviews and booking notes.</p></div>
-<div><span class="n">02</span><h3>Score</h3><p>We rank clients by recoverability, so you see where the money is.</p></div>
-<div><span class="n">03</span><h3>Fix</h3><p>You approve a fix for each top reason: more slots, a plan, a provider re-consult.</p></div>
-<div><span class="n">04</span><h3>Reach out with proof</h3><p>Personalized messages go out, capped and opt-out honored. You approve every one.</p></div>
-</div></div><div class="hz-count" aria-hidden="true"><b>01</b> / 04</div></div></section>
+<section id="problem"><div class="wrap split">
+<div>
+<h2>Most clients don't leave angry</h2>
+<p class="statement">Nothing pulled them back: no follow-up, no rebooking prompt, a calendar that filled first. Then a generic "we miss you" email arrives months late and fixes nothing.</p>
+</div>
+<figure class="bars">
+<figcaption>Share of clients who rebook</figcaption>
+<div class="bar" title="Top clinics: about 63%"><span>Top clinics</span><div><i style="--v:63%"></i></div><b>63%</b></div>
+<div class="bar" title="Median clinic: about 34%"><span>Median clinic</span><div><i style="--v:34%"></i></div><b>34%</b></div>
+<p class="sm"><strong>Industry estimate.</strong> Source: Zenoti (vendor source).</p>
+</figure>
+</div></section>
 
-<section style="padding-top:0"><div class="wrap">
-<span class="tag reveal">What makes it different</span>
-<table class="reveal"><thead><tr><th scope="col">Typical win-back tool</th><th scope="col">FixFirst</th></tr></thead><tbody>
-<tr><td style="font-weight:400">Sends a sequence by last-visit date</td><td>Finds the reason each client left</td></tr>
-<tr><td style="font-weight:400">Messages without changing anything</td><td>Fixes the cause first</td></tr>
-<tr><td style="font-weight:400">Software fee or retainer</td><td>Pay per recovered client</td></tr>
-<tr><td style="font-weight:400">Same blast to everyone</td><td>Ranks clients by recoverability</td></tr>
+<section id="how" style="padding-top:0"><div class="wrap">
+<h2>Four steps. You approve every one.</h2>
+<ol class="steps">
+<li><h3>Autopsy</h3><p>We run it on your screen in a 15-minute screen-share, so your client file never leaves your computer. We tag each lapsed client with a likely reason, using your reviews and booking notes.</p></li>
+<li><h3>Score</h3><p>We rank clients by recoverability, so you see where the money is.</p></li>
+<li><h3>Fix</h3><p>You approve a fix for each top reason: more slots, a plan, a provider re-consult.</p></li>
+<li><h3>Reach out with proof</h3><p>Personalized messages go out, capped and opt-out honored. You approve every one.</p></li>
+</ol>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap compare">
+<div>
+<h2 id="diff-h">What makes it different</h2>
+<table aria-labelledby="diff-h"><thead><tr><th scope="col">Typical win-back tool</th><th scope="col">FixFirst</th></tr></thead><tbody>
+<tr><td>Sends a sequence by last-visit date</td><td>Finds the reason each client left</td></tr>
+<tr><td>Messages without changing anything</td><td>Fixes the cause first</td></tr>
+<tr><td>Software fee or retainer</td><td>Pay per recovered client</td></tr>
+<tr><td>Same blast to everyone</td><td>Ranks clients by recoverability</td></tr>
 </tbody></table>
+</div>
+<div class="phone">
+<p class="sm">Example fix-first message (example only)</p>
+<blockquote class="bubble">Hi Dana, you mentioned booking was hard to fit in. We now have Saturday slots and online booking takes about 30 seconds. Want me to hold one for you?</blockquote>
+</div>
 </div></section>
 
-<section style="padding-top:0"><div class="wrap reveal">
-<span class="tag">Example fix-first message (example only)</span>
-<blockquote>Hi Dana, you mentioned booking was hard to fit in. We now have Saturday slots and online booking takes about 30 seconds. Want me to hold one for you?</blockquote>
-</div></section>
-
-<section id="calc" class="deep"><div class="wrap">
-<span class="tag reveal">03 / Recovery calculator</span>
-<h2 class="reveal">What's walking out the door?</h2>
-<p class="reveal">Lapsed clients × recovery rate × average visit value = potential recovered revenue.</p>
-<div class="calc reveal">
-<div class="card">
+<section id="calc" class="calc-sec"><div class="wrap">
+<h2>What's walking out the door?</h2>
+<p>Lapsed clients × recovery rate × average visit value = potential recovered revenue.</p>
+<div class="calc">
+<div class="inputs">
 <label for="lapsed">Lapsed clients</label><input id="lapsed" type="number" inputmode="numeric" min="0" value="400">
 <label for="rate">Recovery rate (%), placeholder assumption</label><input id="rate" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="5">
 <label for="visit">Average visit value ($)</label><input id="visit" type="number" inputmode="decimal" min="0" value="300">
-<p class="sm">Default recovery rate: 5%. This is our placeholder assumption, not a promise. Published vendor claims conflict (2-4% for automated email, 28-40% for phone outreach; industry estimates from sellers), so change it to what you believe.</p>
+<p class="sm" style="margin-top:12px">Default recovery rate: 5%. This is our placeholder assumption, not a promise. Published vendor claims conflict (2-4% for automated email, 28-40% for phone outreach; industry estimates from sellers), so change it to what you believe.</p>
 </div>
-<div class="result" aria-live="polite"><span class="sm">Potential recovered revenue</span><strong id="out">$6,000</strong><span class="sm" id="eq">Example: 400 × 5% × $300 = $6,000</span><span class="sm" id="fee">Your cost at $75 a visit: 20 × $75 = $1,500 (illustrative ratio on these inputs: 4x)</span></div>
-<p class="cta-mid"><a class="btn" href="#audit">Get my free Lost Client Audit</a></p>
-</div></div></section>
+<div class="result" aria-live="polite"><span class="sm">Potential recovered revenue</span><strong id="out">$6,000</strong><span class="sm" id="eq">Example: 400 × 5% × $300 = $6,000</span><span class="sm" id="fee">Your cost at $75 a visit: 20 × $75 = $1,500 (illustrative ratio on these inputs: 4x)</span>
+<p class="cta-mid"><a class="btn" href="#audit">Get my free Lost Client Audit</a></p></div>
+</div>
+</div></section>
 
 <section id="pricing"><div class="wrap">
-<span class="tag reveal">04 / Pricing</span>
-<h2 class="reveal">Pay for clients <em class="s">who come back</em></h2>
-<p class="reveal sm" style="margin:0 0 8px">Per recovered client, priced by the visit they come back for:</p>
-<ul class="tiers reveal">
-<li><span class="t-n">01</span><span class="t-name">Injectables, facial <em class="s">or laser session</em></span><b>$<span data-count="75">75</span></b></li>
-<li><span class="t-n">02</span><span class="t-name">Packages <em class="s">and memberships (first visit includes 2+ treatments)</em></span><b>$<span data-count="150">150</span></b></li>
-<li><span class="t-n">03</span><span class="t-name">High-ticket <em class="s">plans (body contouring, 4-figure plans)</em></span><b>$<span data-count="250">250</span></b></li>
+<h2>Pay for clients who come back</h2>
+<p class="sm">Per recovered client, priced by the visit they come back for:</p>
+<ul class="tiers">
+<li><span class="t-name">Injectables, facial or laser session</span><b>$75</b></li>
+<li><span class="t-name">Packages and memberships<small>First visit includes 2+ treatments</small></span><b>$150</b></li>
+<li><span class="t-name">High-ticket plans<small>Body contouring, 4-figure plans</small></span><b>$250</b></li>
 </ul>
-<div class="cols c2 reveal">
-<div class="card price"><h3>Setup</h3><b>$0</b><p>For the first 90 days (founding clients). Standard $750 one-time, credited against your first recoveries.</p></div>
-<div class="card price"><h3>Monthly cap</h3><b>$<span data-count="3000">3,000</span></b><p>You never pay more than this in a month.</p></div>
+<div class="cols">
+<div class="card"><h3>Setup</h3><span class="big">$0</span><p>For the first 90 days (founding clients). Standard $750 one-time, credited against your first recoveries.</p></div>
+<div class="card"><h3>Monthly cap</h3><span class="big">$3,000</span><p>You never pay more than this in a month.</p></div>
 </div>
-<p class="reveal" style="margin-top:22px">Invoiced monthly, only for attended visits verified in your booking data. A recovered client is a booked and attended appointment within 90 days of outreach.</p>
+<p style="margin-top:22px">Invoiced monthly, only for attended visits verified in your booking data. A recovered client is a booked and attended appointment within 90 days of outreach.</p>
 </div></section>
 
-<section class="redband"><div class="wrap split">
-<div class="reveal"><span class="tag">Guarantee</span><h2>Zero recoveries in 90 days means you owe $0.</h2><p>You keep the full Lapse Autopsy report anyway.</p><p class="cta-mid"><a class="btn" href="#audit">Get my free Lost Client Audit</a></p></div>
-<div class="reveal"><span class="huge" style="color:inherit">$0</span></div>
+<section class="band" aria-labelledby="g-h"><div class="wrap">
+<h2 id="g-h">Zero recoveries in 90 days means you owe $0.</h2>
+<p>You keep the full Lapse Autopsy report anyway.</p>
+<p class="cta-mid"><a class="btn" href="#audit">Get my free Lost Client Audit</a></p>
 </div></section>
 
-<section id="faq"><div class="wrap">
-<span class="tag reveal">05 / FAQ</span>
-<h2 class="reveal">Questions owners ask</h2>
-<div class="reveal">
+<section id="faq"><div class="wrap"><div style="max-width:860px">
+<h2>Questions owners ask</h2>
 <details><summary>What does FixFirst do?</summary><p>We find out why your past clients stopped coming, help you fix the cause, and then message them to say what changed. You don't send a discount blast. You pay only for clients who come back.</p></details>
 <details><summary>We already send promos.</summary><p>Discounts teach clients to wait for deals. We fix the reason they left first.</p></details>
 <details><summary>What counts as a recovered client?</summary><p>Someone who books and attends an appointment within 90 days of our first message to them. We check it against your own booking system.</p></details>
@@ -406,17 +400,16 @@ h2.book{font-size:clamp(36px,5.6vw,80px)}
 <details><summary>Will my clients get texts they didn't ask for?</summary><p>We text only clients with prior express written consent on file. Messages go out between 11am and 8pm in the recipient's local time, and we stop when someone replies STOP. You approve every message before it goes out.</p></details>
 <details><summary>What if a reason can't be fixed?</summary><p>Those clients score low and we skip them. You never pay for them.</p></details>
 <details><summary>How do I start?</summary><p>Ask for the free Lost Client Audit. We run it with you on a 15-minute screen-share, so your client file never leaves your computer, and you see your lapsed count, an estimate of revenue left behind, the top three reasons clients left, and your 20 most recoverable clients. No cost, no obligation.</p></details>
-</div>
-</div></section>
+</div></div></section>
 
-<section id="audit" class="deep"><div class="wrap split">
-<div class="reveal">
-<span class="tag">Free, no obligation</span>
-<h2 class="book">Get my free <em class="s">Lost Client Audit</em></h2>
+<section id="audit" class="audit calc-sec"><div class="wrap split">
+<div>
+<h2>Get my free Lost Client Audit</h2>
 <p>Book a 15-minute screen-share. We run the Lapse Autopsy on your screen, so your client file never leaves your computer. On the call you see your lapsed count, estimated revenue left on the table, top 3 lapse reasons, and your 20 most recoverable clients. Free, no obligation.</p>
-<p><a class="btn ghost" id="try" href="autopsy/">Run it yourself now</a> <span style="display:block;margin-top:12px;font-size:14px;color:var(--deep-mute)">Want to try it yourself first? Open the Lapse Autopsy tool and run it on your own screen in minutes. Your client list stays in your browser. The optional AI button sends redacted notes only.</span></p>
+<p><a class="btn ghost" id="try" href="autopsy/">Run it yourself now</a></p>
+<p class="sm">Want to try it yourself first? Open the Lapse Autopsy tool and run it on your own screen in minutes. Your client list stays in your browser. The optional AI button sends redacted notes only.</p>
 </div>
-<div class="reveal">
+<div>
 <p id="form-notice" class="sm" role="status"><strong>Requests open shortly.</strong> This audit request form is not accepting submissions yet. Until then, <a href="#try">run the free Lapse Autopsy yourself</a>.</p>
 <form id="form" class="card" style="max-width:520px" novalidate method="POST">
 <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
@@ -424,13 +417,13 @@ h2.book{font-size:clamp(36px,5.6vw,80px)}
 <label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required disabled>
 <label for="clinic">Clinic name</label><input id="clinic" name="clinic" autocomplete="organization" disabled>
 <button class="btn" type="submit" disabled>Get my free Lost Client Audit</button>
-<p style="font-size:13px;color:var(--mute);margin:12px 0 0">We only ever ask for contacts and visit history, never treatment or chart data, and we delete your files within 30 days.</p>
+<p class="sm" style="margin:12px 0 0">We only ever ask for contacts and visit history, never treatment or chart data, and we delete your files within 30 days.</p>
 <div id="msg" role="status" hidden></div>
 </form>
 </div>
 </div></section>
 </main>
-<footer><div class="wrap"><span>FixFirst. Vendor figures on this page are industry estimates from sellers, not promises.</span><span>© FixFirst</span></div><p class="foot-mark reveal" aria-hidden="true">FixFirst</p></footer>
+<footer><div class="wrap"><span>FixFirst. Vendor figures on this page are industry estimates from sellers, not promises.</span><span>© FixFirst</span></div></footer>
 <script>
 {
   const FORM_ENDPOINT = '';
@@ -470,320 +463,16 @@ h2.book{font-size:clamp(36px,5.6vw,80px)}
     const root = document.documentElement;
     const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
     root.dataset.theme = dark ? 'light' : 'dark';
-    window.dispatchEvent(new Event('themechange'));
   });
+  // Hero week: the page's one motion moment. Three gaps fill in on load; visitors book the rest.
+  const gaps = [...document.querySelectorAll('.gap')];
+  const tally = () => { const n = gaps.filter(g => g.getAttribute('aria-pressed') === 'true').length; $('wk-n').textContent = n; $('wk-fee').textContent = fmt(n * 75); };
+  gaps.forEach(g => g.addEventListener('click', () => { g.setAttribute('aria-pressed', String(g.getAttribute('aria-pressed') !== 'true')); tally(); }));
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fill = () => [0, 3, 5].forEach((i, k) => setTimeout(() => { gaps[i].setAttribute('aria-pressed', 'true'); tally(); }, calm ? 0 : 500 + k * 550));
+  const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); fill(); } }, {threshold: .4});
+  io.observe(document.querySelector('.week'));
 }
-</script>
-<script>
-// Scroll reveal
-(() => {
-  document.documentElement.classList.add('js');
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-})();
-
-// Hero: floating 3D appointment tiles. Push them with the cursor, click one to book it,
-// scroll and they settle into a calendar that fills up.
-(() => {
-  const cv = document.getElementById('tiles'), hero = document.querySelector('.hero');
-  if (!cv || !cv.getContext) return;
-  const ctx = cv.getContext('2d');
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let W = 0, H = 0, tiles = [], mouse = {x: -1e4, y: -1e4}, col = {}, visible = true, last = performance.now(), t = 0;
-
-  const hex = h => { h = h.replace('#', ''); if (h.length === 3) h = [...h].map(c => c + c).join(''); const n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
-  const shade = (rgb, f) => 'rgb(' + rgb.map(v => Math.max(0, Math.min(255, Math.round(v * f)))).join(',') + ')';
-  function readColors() {
-    const s = getComputedStyle(document.documentElement);
-    col = {ink: hex(s.getPropertyValue('--tile-ink').trim()), paper: hex(s.getPropertyValue('--tile-paper').trim()), accent: hex(s.getPropertyValue('--accent').trim())};
-  }
-  function rand(seed) { let s = seed; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
-
-  function layout() {
-    const r = hero.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
-    W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const mobile = W < 760, n = mobile ? 14 : 35, cols = mobile ? 6 : 7, rows = Math.ceil(n / cols);
-    const cell = Math.min(mobile ? W * 0.85 : W * 0.4, 520) / cols;
-    const gx0 = mobile ? W / 2 - cell * cols / 2 + cell / 2 : W * 0.74 - cell * cols / 2 + cell / 2;
-    const gy0 = mobile ? H * 0.62 : H * 0.36;
-    const R = rand(7), hr = hero.getBoundingClientRect();
-    const keep = [...hero.querySelectorAll('.hero-copy,.hero-side')].map(el => el.getBoundingClientRect()).filter(b => b.width)
-      .map(b => ({l: b.left - hr.left, t: b.top - hr.top, r: b.right - hr.left, b: b.bottom - hr.top}));
-    // m = how far a tile reaches from its centre (size, perspective, bobbing), so it never swings over the copy
-    const free = (x, y, m) => !keep.some(k => x > k.l - m && x < k.r + m && y > k.t - m && y < k.b + m);
-    const kinds = ['ink', 'ink', 'ink', 'paper', 'paper', 'ink', 'accent'];
-    tiles = Array.from({length: n}, (_, i) => {
-      let bx = 0, by = 0;
-      const s = (mobile ? 20 : 30) + R() * (mobile ? 12 : 20), m = s * 1.3 + 14;
-      for (let k = 0; k < 60; k++) { bx = W * (0.03 + R() * 0.94); by = H * (0.1 + R() * 0.84); if (free(bx, by, m)) break; }
-      if (!free(bx, by, m)) by = H * (0.9 + R() * 0.08); // no room beside the copy (phones): sit in the bottom strip
-      return {
-        bx, by, z: R() * 420 - 120,
-        s, rx: R() * 6.28, ry: R() * 6.28, rz: R() * 6.28,
-        vx: (R() - .5) * .5, vy: (R() - .5) * .6, vz: (R() - .5) * .3, ph: R() * 6.28, kind: kinds[i % kinds.length], glyph: i % 5,
-        gx: gx0 + (i % cols) * cell, gy: gy0 + Math.floor(i / cols) * cell, gs: cell * 0.36, ox: 0, oy: 0, booked: false, bump: 0, order: R()
-      };
-    });
-    void rows;
-  }
-
-  const F = 900, L = (() => { const v = [-0.45, -0.6, -1]; const m = Math.hypot(...v); return v.map(x => x / m); })();
-  const FACES = [[0, 1, 2, 3, [0, 0, -1]], [5, 4, 7, 6, [0, 0, 1]], [4, 0, 3, 7, [-1, 0, 0]], [1, 5, 6, 2, [1, 0, 0]], [4, 5, 1, 0, [0, -1, 0]], [3, 2, 6, 7, [0, 1, 0]]];
-  function rot(p, a, b, c) {
-    let [x, y, z] = p, t1;
-    t1 = y * Math.cos(a) - z * Math.sin(a); z = y * Math.sin(a) + z * Math.cos(a); y = t1;
-    t1 = x * Math.cos(b) + z * Math.sin(b); z = -x * Math.sin(b) + z * Math.cos(b); x = t1;
-    t1 = x * Math.cos(c) - y * Math.sin(c); y = x * Math.sin(c) + y * Math.cos(c); x = t1;
-    return [x, y, z];
-  }
-  function glyph(g) {
-    ctx.beginPath();
-    if (g === 0) { ctx.moveTo(.3, .52); ctx.lineTo(.45, .66); ctx.lineTo(.72, .36); }
-    else if (g === 1) { ctx.arc(.5, .5, .22, 0, 6.29); ctx.moveTo(.5, .5); ctx.lineTo(.5, .36); ctx.moveTo(.5, .5); ctx.lineTo(.6, .56); }
-    else if (g === 2) { ctx.rect(.3, .34, .4, .34); ctx.moveTo(.3, .45); ctx.lineTo(.7, .45); ctx.moveTo(.4, .28); ctx.lineTo(.4, .38); ctx.moveTo(.6, .28); ctx.lineTo(.6, .38); }
-    else if (g === 3) { ctx.moveTo(.5, .3); ctx.lineTo(.5, .7); ctx.moveTo(.3, .5); ctx.lineTo(.7, .5); }
-    else { ctx.arc(.5, .5, .09, 0, 6.29); }
-    ctx.stroke();
-  }
-  function drawTile(T, x, y, z, s, a, b, c, kind, g) {
-    const d = s * 0.5, V = [[-s, -s, -d], [s, -s, -d], [s, s, -d], [-s, s, -d], [-s, -s, d], [s, -s, d], [s, s, d], [-s, s, d]].map(p => rot(p, a, b, c));
-    const P = V.map(([vx, vy, vz]) => { const k = F / (F + vz + z); return [x + vx * k, y + vy * k, vz]; });
-    const base = col[kind] || col.ink;
-    const vis = FACES.map(f => ({f, n: rot(f[4], a, b, c)})).filter(o => o.n[2] < 0).sort((p, q) => (q.f.slice(0, 4).reduce((s2, i) => s2 + V[i][2], 0)) - (p.f.slice(0, 4).reduce((s2, i) => s2 + V[i][2], 0)));
-    for (const {f, n} of vis) {
-      const dot = Math.max(0, -(n[0] * L[0] + n[1] * L[1] + n[2] * L[2])), lit = kind === 'paper' ? 0.8 + 0.25 * dot : kind === 'accent' ? 0.66 + 0.45 * dot : 0.55 + 0.6 * dot;
-      ctx.fillStyle = shade(base, lit);
-      ctx.beginPath(); ctx.moveTo(P[f[0]][0], P[f[0]][1]); for (let i = 1; i < 4; i++) ctx.lineTo(P[f[i]][0], P[f[i]][1]); ctx.closePath(); ctx.fill();
-      if (f === FACES[0]) { // glyph on the front face
-        const [p0, p1, , p3] = [P[f[0]], P[f[1]], P[f[2]], P[f[3]]];
-        ctx.save(); ctx.transform(p1[0] - p0[0], p1[1] - p0[1], p3[0] - p0[0], p3[1] - p0[1], p0[0], p0[1]);
-        ctx.lineWidth = .075; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-        ctx.strokeStyle = kind === 'paper' ? shade(col.ink, 1) : shade(col.paper, kind === 'accent' ? 1.05 : .95); glyph(g); ctx.restore();
-      }
-    }
-  }
-  const ease = p => p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
-  function frame(now) {
-    const dt = Math.min(0.05, (now - last) / 1000); last = now; if (!calm) t += dt;
-    const hr = hero.getBoundingClientRect(), p = ease(Math.max(0, Math.min(1, -hr.top / (hr.height * 0.7))));
-    ctx.clearRect(0, 0, W, H);
-    const list = tiles.map(T => {
-      if (!calm) { T.rx += T.vx * dt; T.ry += T.vy * dt; T.rz += T.vz * dt * .5; }
-      const fx = T.bx + Math.sin(t * .35 + T.ph) * 14, fy = T.by + Math.cos(t * .28 + T.ph) * 12;
-      const dx = fx + T.ox - mouse.x, dy = fy + T.oy - mouse.y, dd = Math.hypot(dx, dy);
-      if (dd < 170 && dd > 0.1 && p < .6) { const push = (170 - dd) / 170 * 9; T.ox += dx / dd * push; T.oy += dy / dd * push; }
-      T.ox *= .93; T.oy *= .93; T.bump *= .9;
-      const x = fx + T.ox + (T.gx - fx - T.ox) * p, y = fy + T.oy + (T.gy - fy - T.oy) * p, z = T.z * (1 - p);
-      const s = (T.s + (T.gs - T.s) * p) * (1 + T.bump * .25);
-      const fill = T.booked || p > 0.2 + T.order * 0.75;
-      return {T, x, y, z, s, a: T.rx * (1 - p), b: T.ry * (1 - p), c: T.rz * (1 - p) + (p ? 0 : 0), kind: fill ? 'accent' : T.kind, g: fill ? 0 : T.glyph};
-    }).sort((m, n2) => n2.z - m.z);
-    for (const o of list) drawTile(o.T, o.x, o.y, o.z, o.s, o.a, o.b, o.c, o.kind, o.g);
-    hero._list = list;
-    if (!calm && visible) requestAnimationFrame(frame);
-  }
-  function start() { last = performance.now(); requestAnimationFrame(frame); }
-  hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); mouse = {x: e.clientX - r.left, y: e.clientY - r.top}; });
-  hero.addEventListener('pointerleave', () => { mouse = {x: -1e4, y: -1e4}; });
-  hero.addEventListener('click', e => {
-    if (e.target.closest('a,button,input')) return;
-    const r = hero.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
-    let best = null, bd = 70; for (const o of hero._list || []) { const d = Math.hypot(o.x - mx, o.y - my); if (d < bd) { bd = d; best = o.T; } }
-    if (best) { best.booked = !best.booked; best.bump = 1; if (calm) frame(performance.now()); }
-  });
-  new IntersectionObserver(es => { const was = visible; visible = es[0].isIntersecting; if (visible && !was && !calm) start(); }).observe(hero);
-  addEventListener('resize', () => { layout(); if (calm) frame(performance.now()); });
-  if (calm) addEventListener('scroll', () => frame(performance.now()), {passive: true});
-  addEventListener('themechange', readColors);
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', readColors);
-  readColors(); layout(); start();
-})();
-
-// Scroll story: a thread stitches the sections together, sections tilt up out of depth,
-// the wordmark breaks apart on the way out, and nav jumps use a tile wipe.
-(() => {
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const main = document.querySelector('main'), hero = document.querySelector('.hero');
-  const NS = 'http://www.w3.org/2000/svg', mk = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
-
-  // Thread
-  const svg = mk('svg', {class: 'thread', 'aria-hidden': 'true'}), track = mk('path', {class: 'track'}), run = mk('path', {class: 'run'});
-  svg.append(track, run); main.append(svg);
-  let samples = [], total = 0, beads = [];
-  function build() {
-    const W = main.clientWidth, top0 = main.getBoundingClientRect().top + scrollY;
-    const secs = [...main.querySelectorAll(':scope>section')].filter(s => s !== hero && parseFloat(getComputedStyle(s).paddingTop) > 20);
-    const wrap = main.querySelector('section .wrap'), cl = wrap.getBoundingClientRect().left + parseFloat(getComputedStyle(wrap).paddingLeft);
-    const g = Math.max(9, Math.min(cl / 2, 70)), side = i => i % 2 ? W - g : g, mid = W / 2;
-    const y = el => el.getBoundingClientRect().top + scrollY - top0;
-    let yh = y(secs[0]), d = `M${mid} ${yh - 70}L${mid} ${yh}`;
-    beads.forEach(b => b.el.remove()); beads = [{y: yh}];
-    secs.forEach((s, i) => {
-      const t = y(s), next = secs[i + 1], b = next ? y(next) : t + s.offsetHeight + (main.nextElementSibling ? 0 : 0);
-      const c = Math.min(parseFloat(getComputedStyle(s).paddingTop), 120) * .85, x = side(i);
-      d += `C${mid} ${t + c * .55} ${x} ${t + c * .45} ${x} ${t + c}L${x} ${b - c}C${x} ${b - c * .45} ${mid} ${b - c * .55} ${mid} ${b}`;
-      beads.push({y: b});
-    });
-    svg.setAttribute('height', main.offsetHeight); svg.setAttribute('viewBox', `0 0 ${W} ${main.offsetHeight}`); svg.style.height = main.offsetHeight + 'px';
-    track.setAttribute('d', d); run.setAttribute('d', d);
-    total = run.getTotalLength(); samples = [];
-    for (let i = 0; i <= 500; i++) { const L = total * i / 500; samples.push([L, run.getPointAtLength(L).y]); }
-    run.style.strokeDasharray = total; beads.forEach(b => { b.el = mk('rect', {x: mid - 7, y: b.y - 7, width: 14, height: 14, rx: 2}); svg.append(b.el); });
-    tick();
-  }
-  const lenAt = yy => { let lo = 0, hi = samples.length - 1; if (yy <= samples[0][1]) return 0; while (hi - lo > 1) { const m = (lo + hi) >> 1; samples[m][1] < yy ? lo = m : hi = m; } return samples[hi][0]; };
-
-  // Depth + wordmark
-  const word = hero.querySelector('.wordmark');
-  word.innerHTML = [...word.textContent].map(ch => `<span>${ch}</span>`).join('');
-  const letters = [...word.children], copy = hero.querySelector('.wrap'), hint = hero.querySelector('.hint');
-  const wraps = [...main.querySelectorAll(':scope>section:not(.hero)>.wrap:not(.reveal)')];
-
-
-  // Scroll story: one example client, chapter by chapter
-  const story = document.getElementById('story'), card = story.querySelector('.ccard'), chs = [...story.querySelectorAll('.chapters li')];
-  const sbar = story.querySelector('.story-bar i'), chip = card.querySelector('.chip');
-  const busyDays = [5, 9, 12, 17, 20, 23, 27, 31, 33, 36];
-  card.querySelector('.cc-cal').innerHTML = Array.from({length: 42}, (_, i) => `<i class="${busyDays.includes(i) ? 'busy' : ''}"></i>`).join('');
-  const CHIP = ['Booked', 'Lapsed 147 days', 'Reason found', 'Fix approved', 'Message sent', 'Back, attended'];
-  let sIdx = -1;
-  function setStory(i) {
-    if (i === sIdx) return; sIdx = i;
-    chs.forEach((l, k) => l.classList.toggle('on', k === i));
-    card.className = 'ccard' + Array.from({length: i + 1}, (_, k) => ' k' + k).join('');
-    chip.textContent = CHIP[i];
-  }
-  if (calm) setStory(5);
-
-  // Word-by-word reveal
-  const words = [...document.querySelectorAll('.words')].map(el => {
-    el.innerHTML = el.textContent.split(/(\s+)/).map(w => w.trim() ? `<span class="w">${w}</span>` : w).join('');
-    return {el, ws: [...el.querySelectorAll('.w')]};
-  });
-
-  // Sideways steps (wide screens)
-  const how = document.getElementById('how'), hzTrack = how.querySelector('.hz-track'), hzCount = how.querySelector('.hz-count b');
-  let hzDist = 0;
-  function hzLayout() {
-    const on = !calm && innerWidth >= 900;
-    document.documentElement.classList.toggle('hz-on', on);
-    hzTrack.style.transform = '';
-    if (!on) { how.style.removeProperty('--hz-h'); return; }
-    hzTrack.classList.remove('reveal'); hzTrack.style.opacity = 1;
-    const left = hzTrack.getBoundingClientRect().left;
-    hzDist = Math.max(0, hzTrack.scrollWidth + left - innerWidth + left);
-    how.style.setProperty('--hz-h', (innerHeight + hzDist + innerHeight * .25) + 'px');
-  }
-
-  // Count-ups
-  const counted = new WeakSet();
-  const cio = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting || counted.has(e.target)) return; counted.add(e.target); cio.unobserve(e.target);
-    const el = e.target, to = +el.dataset.count, t0 = performance.now(), dur = 1300;
-    const step = now => { const k = Math.min(1, (now - t0) / dur), v = Math.round(to * (1 - Math.pow(1 - k, 3))); el.textContent = v.toLocaleString('en-US'); if (k < 1) requestAnimationFrame(step); };
-    requestAnimationFrame(step);
-  }), {threshold: .6});
-  if (!calm) document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
-
-  function tickStory() {
-    if (calm) return;
-    const vh = innerHeight, r = story.getBoundingClientRect(), span = r.height - vh;
-    const prog = span > 0 ? Math.max(0, Math.min(1, -r.top / span)) : 0;
-    setStory(Math.min(5, Math.floor(prog * 6)));
-    sbar.style.transform = `scaleX(${prog})`;
-    for (const {el, ws} of words) {
-      const b = el.getBoundingClientRect(), q = Math.max(0, Math.min(1, (vh * .85 - b.top) / (b.height + vh * .35)));
-      const n = Math.round(q * ws.length); ws.forEach((w, i) => w.classList.toggle('lit', i < n));
-    }
-    if (hzDist && document.documentElement.classList.contains('hz-on')) {
-      const hr = how.getBoundingClientRect(), p = Math.max(0, Math.min(1, -hr.top / hzDist));
-      hzTrack.style.transform = `translateX(${-p * hzDist}px)`;
-      hzCount.textContent = '0' + Math.min(4, 1 + Math.floor(p * 3.999));
-    }
-  }
-  hzLayout();
-
-  // Active tab
-  const nav = document.querySelector('nav'), ind = document.createElement('span'); ind.className = 'ind'; nav.append(ind);
-  const tabs = [...nav.querySelectorAll('a.l')], tabFor = id => tabs.find(a => a.hash === '#' + id);
-  let current = null;
-  function markTab() {
-    const vh = innerHeight; let id = null;
-    for (const s of main.querySelectorAll(':scope>section[id]')) { const r = s.getBoundingClientRect(); if (r.top < vh * .45 && r.bottom > vh * .45) id = s.id; }
-    const a = id && tabFor(id);
-    if (a === current) return; current = a;
-    tabs.forEach(t => t.classList.toggle('on', t === a));
-    if (a && a.offsetParent) { const b = a.querySelector('b'); ind.style.left = a.offsetLeft + 12 + 'px'; ind.style.width = a.offsetWidth - 24 + 'px'; ind.style.opacity = 1; void b; }
-    else ind.style.opacity = 0;
-  }
-
-  let queued = false;
-  function tick() {
-    queued = false;
-    const vh = innerHeight, top0 = main.getBoundingClientRect().top;
-    if (samples.length) {
-      const L = lenAt(-top0 + vh * .62);
-      run.style.strokeDashoffset = total - L;
-      beads.forEach(b => b.el && b.el.classList.toggle('lit', b.y < -top0 + vh * .62));
-    }
-    if (!calm) {
-      const p = Math.max(0, Math.min(1, -hero.getBoundingClientRect().top / (hero.offsetHeight * .55)));
-      letters.forEach((l, i) => { const k = i - (letters.length - 1) / 2; l.style.transform = p ? `translate(${k * p * 46}px,${-p * (60 + (i % 3) * 70)}px) rotate(${k * p * 9}deg) scale(${1 + p * .15})` : ''; l.style.opacity = 1 - p * 1.1; });
-      copy.style.transform = p ? `translateY(${-p * 90}px) scale(${1 - p * .06})` : ''; copy.style.opacity = 1 - p * 1.3; hint.style.opacity = 1 - p * 3;
-      for (const w of wraps) {
-        const r = w.getBoundingClientRect(), q = Math.max(0, Math.min(1, (vh - r.top) / (vh * .55)));
-        w.style.transform = q >= 1 ? '' : `perspective(1100px) translateY(${(1 - q) * 70}px) rotateX(${(1 - q) * 14}deg) scale(${.93 + q * .07})`;
-        w.style.transformOrigin = '50% 0';
-      }
-    }
-    markTab(); tickStory(); headTone();
-  }
-  const head = document.querySelector('header'), darkEls = [...document.querySelectorAll('main>section.deep,main>section.story,.marquee,footer')];
-  function headTone() {
-    const y = 34, on = darkEls.some(el => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom > y && (!el.classList.contains('story') || r.top <= y - 60); });
-    head.classList.toggle('dark', on);
-  }
-  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(tick); } };
-  addEventListener('scroll', queue, {passive: true});
-  addEventListener('resize', () => { current = undefined; hzLayout(); build(); });
-  new ResizeObserver(() => build()).observe(main);
-  if (document.fonts) document.fonts.ready.then(build);
-  build();
-
-  // Tile wipe for in-page jumps
-  const wipe = document.createElement('div'); wipe.id = 'wipe'; wipe.setAttribute('aria-hidden', 'true'); document.body.append(wipe);
-  const names = {top: ['', 'FixFirst'], problem: ['01', 'The problem'], how: ['02', 'How it works'], calc: ['03', 'Calculator'], pricing: ['04', 'Pricing'], faq: ['05', 'FAQ'], audit: ['Free', 'Lost Client Audit']};
-  let busy = false;
-  const wait = ms => new Promise(r => setTimeout(r, ms));
-  async function jump(id, cx, cy) {
-    const target = document.getElementById(id); if (!target || busy) return; busy = true;
-    const W = innerWidth, H = innerHeight, cols = W < 700 ? 5 : 10, size = W / cols, rows = Math.ceil(H / size);
-    wipe.style.gridTemplateColumns = `repeat(${cols},1fr)`; wipe.style.gridAutoRows = size + 'px';
-    const [num, label] = names[id] || ['', id];
-    wipe.innerHTML = Array.from({length: cols * rows}, (_, i) => `<i class="${(i * 7 + 3) % 11 === 0 ? 'a' : ''}"></i>`).join('') + `<b><small>${num}</small>${label}</b>`;
-    const cells = [...wipe.querySelectorAll('i')], far = Math.hypot(W, H);
-    const delay = (ox, oy, max) => cells.forEach((c, i) => { const x = (i % cols + .5) * size, y = (Math.floor(i / cols) + .5) * size; c.style.setProperty('--d', (Math.hypot(x - ox, y - oy) / far * max).toFixed(3) + 's'); });
-    delay(cx, cy, .42);
-    wipe.classList.add('on'); void wipe.offsetWidth; wipe.classList.add('cover');
-    await wait(560); wipe.classList.add('label');
-    await wait(260);
-    const html = document.documentElement, sb = html.style.scrollBehavior; html.style.scrollBehavior = 'auto';
-    id === 'top' ? scrollTo(0, 0) : target.scrollIntoView(); html.style.scrollBehavior = sb;
-    history.replaceState(null, '', '#' + id);
-    if (target.tabIndex < 0 && !target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1'); // never pull a link or button out of the tab order
-    target.focus({preventScroll: true}); tick();
-    await wait(220); wipe.classList.remove('label');
-    delay(W / 2, H, .38); wipe.classList.remove('cover');
-    await wait(880); wipe.classList.remove('on'); wipe.innerHTML = ''; busy = false;
-  }
-  document.addEventListener('click', e => {
-    const a = e.target.closest('a[href^="#"]');
-    if (!a || a.classList.contains('skip') || calm || e.metaKey || e.ctrlKey || e.shiftKey) return;
-    const id = a.hash.slice(1); if (!document.getElementById(id)) return;
-    e.preventDefault(); jump(id, e.clientX || innerWidth / 2, e.clientY || 40);
-  });
-})();
 </script>
 </body>
 </html>
