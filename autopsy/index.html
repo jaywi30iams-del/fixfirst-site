@@ -290,11 +290,21 @@ const aiMsg=t=>{$("aimsg").textContent=t};
 (async()=>{try{if(!window.claude||!window.claude.use)return;const f=await window.claude.use("sample");if(typeof f==="function"&&f.json){sampleFn=f;$("aibar").hidden=false}}catch(e){}})();
 const esc2=t=>t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 function redact(text,client){
-let t=String(text||"");const R0="[redacted]";
-const rx=(re)=>{t=t.replace(re,R0)};
+let t=String(text||"");const R0="[redacted]",TR="[treatment]";
+const rx=(re)=>{t=t.replace(re,R0)},tx=(re)=>{t=t.replace(re,TR)};
+const found=new Set();
+const TLD="(?:com|net|org|io|co|us|info|biz|edu|gov)";
 rx(/[\w.+'-]+@[\w-]+(\.[\w-]+)+/g);
 rx(/\b(?:https?:\/\/|www\.)\S+/gi);
 rx(/\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|net|org|io|co|us|info|biz)\b(?:\/\S*)?/gi);
+rx(new RegExp("\\b[\\w.+-]+\\s*(?:@|\\(at\\)|\\[at\\]|\\s\\bat\\b)\\s*[\\w-]+(?:\\s*(?:\\(dot\\)|\\[dot\\]|\\bdot\\b)\\s*[\\w-]+)*?\\s*(?:\\(dot\\)|\\[dot\\]|\\bdot\\b)\\s*"+TLD+"\\b","gi"));
+rx(new RegExp("\\b[\\w-]+\\s+(?:\\(dot\\)|\\[dot\\]|dot)\\s+"+TLD+"\\b","gi"));
+rx(/\b[\w.+-]+\s+at\s+(?:gmail|yahoo|hotmail|outlook|icloud|aol|protonmail)\b/gi);
+t=t.replace(/(^|[^\w@])@\w+(?:\.\w+)*/g,(m,a)=>a+R0);
+rx(/\b\d(?:[ -]?\d){11,18}\b/g);
+rx(/\b(?:ending(?:\s+in)?|last\s+(?:4|four)(?:\s+digits)?(?:\s+(?:of|on))?|(?:acct|account|member|membership|card|policy|confirm|confirmation|invoice|order|ref|reference|id)(?:\s+(?:id|number|no\.?|num))?(?:\s*[#:]\s*|\s+))(?=[A-Za-z0-9-]*\d)[A-Za-z0-9-]{3,}\b/gi);
+rx(/\b[A-Za-z]{1,5}[-#]?\d{4,}[A-Za-z0-9-]*\b/g);
+rx(/\b\d{5}-\d{4}\b/g);
 const M="(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)";
 rx(new RegExp("\\b"+M+"\\.?\\s+\\d{1,2}(?:st|nd|rd|th)?(?:,?\\s+\\d{2,4})?\\b","gi"));
 rx(new RegExp("\\b\\d{1,2}(?:st|nd|rd|th)?\\s+(?:of\\s+)?"+M+"\\.?(?:,?\\s+\\d{2,4})?\\b","gi"));
@@ -302,20 +312,49 @@ rx(new RegExp("\\b"+M+"\\.?,?\\s+\\d{4}\\b","gi"));
 rx(/\b\d{4}[-\/.]\d{1,2}[-\/.]\d{1,2}\b/g);
 rx(/\b\d{1,2}[-\/.]\d{1,2}[-\/.]\d{2,4}\b/g);
 rx(/\b\d{1,2}[\/]\d{1,2}\b/g);
+rx(/\b(?:(?:last|next|this|on|every|past|since|until)\s+)?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)s?\b/gi);
+rx(/\b(?:last|next|this|on|every|past)\s+(?:mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun)\b/gi);
+rx(/\b(?:yesterday|tomorrow|tonight|today|the\s+other\s+day|last\s+(?:night|week|weekend|month|year|summer|winter|spring|fall)|next\s+(?:week|weekend|month|year)|this\s+(?:morning|afternoon|evening|week|weekend|month|year)|(?:(?:\d+|an?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|several|many|few)|(?:a\s+)?couple(?:\s+of)?)\s+(?:business\s+)?(?:days?|weeks?|months?|years?|hours?)\s+(?:ago|later|from\s+now))\b/gi);
 rx(/(?:\+?\d{1,2}[\s.-]?)?(?:\(\d{3}\)|\b\d{3})[\s.-]?\d{3}[\s.-]?\d{4}\b/g);
 rx(/\b\d{3}[\s.-]\d{4}\b/g);
-rx(/\b\d{1,6}\s+(?:[A-Za-z0-9.'-]+\s+){1,3}(?:street|st|avenue|ave|road|rd|boulevard|blvd|lane|ln|drive|dr|court|ct|way|place|pl|parkway|pkwy|circle|cir|highway|hwy)\b\.?(?:,?\s+(?:apt|suite|ste|unit|#)\s*\w+)?/gi);
+const STOP=new Set("a an the and or but was were is are am be been being to of in on at for with from by as it its this that these those who whom whose which what when where why how not no never always really very too so did do does had has have said says say told tell asked ask gave give gives took take made make let her his him their them they she he we us you your my our i me if than then there here just only also even still again once yet already about after before during over under into out up down off both each all any some more most other such can could would should will shall may might must".split(" "));
+const isName=w=>/^[A-Z]/.test(w)&&!STOP.has(w.toLowerCase().replace(/['’].*$/,""));
+t=t.replace(/\b(dr|mr|mrs|ms|doctor|miss|md|np|rn|pa)\b\.?[ \t]+([A-Za-z][A-Za-z'\u2019-]*)(?:([ \t]+)([A-Za-z][A-Za-z'\u2019-]*))?/gi,(m,ti,w1,sp,w2)=>{
+const strict=/^(dr|mr|mrs|ms)$/i.test(ti);
+if(!(isName(w1)||(strict&&w1.length>=3&&!STOP.has(w1.toLowerCase())&&!/^(office|visit|appointment|appt|clinic|says)$/i.test(w1))))return m;
+found.add(w1);
+if(w2&&isName(w2)&&/^[A-Z][a-z'\u2019-]+$/.test(w2)){found.add(w2);return R0}
+return R0+(w2?sp+w2:"")});
+const ROLES="sisters?|brothers?|mom|mum|mother|dad|father|husband|wife|partner|friend|daughter|son|aunt|uncle|cousin|niece|nephew|grandma|grandmother|grandpa|grandfather|boyfriend|girlfriend|fiancee?|roommate|coworker|colleague|neighbou?r|boss|injector|nurse|aesthetician|esthetician|provider|therapist|receptionist|technician|practitioner|specialist|assistant|manager|owner|stylist|trainer";
+const nameCb=(m,w)=>{if(!isName(w))return m;found.add(w);return m.slice(0,m.length-w.length)+R0};
+t=t.replace(new RegExp("\\b(?:(?:my|her|his|their|our|your)[ \\t]+)?(?:"+ROLES+")\\b(?:[ \\t]+(?:practitioner|injector))?[ \\t]+(?:(?:named|called)[ \\t]+)?([A-Za-z][A-Za-z'\\u2019-]*)","gi"),nameCb);
+t=t.replace(/\b(?:call(?:s|ed)?[ \t]+me|(?:my[ \t]+)?name(?:['’]s|[ \t]+is)|named|i['’]m|i[ \t]+am|this[ \t]+is|goes[ \t]+by|known[ \t]+as)[ \t]+([A-Za-z][A-Za-z'’-]*)/gi,nameCb);
+tx(/\b\d+(?:\.\d+)?\s*(?:u|units?|ml|cc|syringes?|vials?)\b/gi);
+tx(/\b(?:botox|dysport|xeomin|jeuveau|daxxify|juvederm|restylane|sculptra|radiesse|belotero|kybella|(?:dermal\s+)?fillers?|neurotoxins?|toxins?|injectables?|lips?|cheeks?|chin|jaw(?:line)?s?|forehead|glabella|crow['’]?s[ -]feet|tear[ -]troughs?|nasolabial|marionette|lasers?|ipl|micro-?needling|(?:chemical|glycolic|tca|salicylic)\s+peels?|hydrafacial|dermaplaning|coolsculpting|prp)\b/gi);
+tx(/\b(?:lupus|diabet\w*|pregnan\w*|cancer\w*|hiv|herpes|keloid\w*|accutane|isotretinoin|autoimmune|allerg\w*|rosacea|eczema|psoriasis|melasma|acne|asthma|epilep\w*|hypertension|blood\s+thinners?|breastfeeding|chemo\w*|anxiety|depress\w*|migraines?|thyroid|vitiligo)\b/gi);
+rx(/\b\d{1,6}[A-Za-z]?\s+(?:[A-Za-z0-9.'-]+\s+){1,3}(?:street|st|avenue|ave|road|rd|boulevard|blvd|lane|ln|drive|dr|court|ct|way|place|pl|parkway|pkwy|circle|cir|highway|hwy)\b\.?(?:,?\s+(?:apt|suite|ste|unit|#)\s*\w+)?/gi);
+rx(/\b(?:apt|suite|ste|unit)\s*#?\s*\d+[A-Za-z]?\b/gi);
+const ST="AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|DC|Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming";
+rx(new RegExp("\\b[A-Z][a-z]+(?:[ \\t][A-Z][a-z]+)*,[ \\t]*(?:"+ST+")\\b(?:[ \\t]+\\d{5})?","g"));
 rx(/\b(?:p\.?o\.?\s*box)\s*\d+/gi);
-rx(/\b(?:dr|doctor|nurse|np|rn|pa|md|miss|mrs|mr|ms)\.?\s+[A-Z][a-z]+(?:\s+[A-Z][a-z]+)?/g);
 rx(/\b\d{5,}\b/g);
-const parts=new Set(),add=v=>{String(v||"").split(/[\s,.;'()\-]+/).forEach(w=>{if(w.length>=2&&!/^(dr|mr|mrs|ms|np|rn|md|pa)$/i.test(w))parts.add(w)})};
+const parts=new Set(),sur=new Set(),TT=/^(dr|mr|mrs|ms|np|rn|md|pa)$/i;
+const add=v=>{const w=String(v||"").split(/[\s,.;'()\-]+/).filter(x=>x.length>=2&&!TT.test(x));w.forEach((x,i)=>{if(w.length>1&&i===w.length-1)sur.add(x);else parts.add(x)})};
 if(client){add(client.name);add(client.provider)}
 for(const c of clients){add(c.name);add(c.provider)}
+const COMMON=/^(price|rose|grace|hope|joy|may|june|april|sky|bell|cook|page|long|young|brown|white|green|stone|west|miles|king|cost|rate|best|sweet|lane|fair|wells|banks|bird|fox|hill|field|forest|summers|winter|spring|gold|silver|strong|sharp|wise|small|little|noble|rich|love|case|bright|day|lee|park|ford)$/i;
 const full=[client&&client.name,client&&client.provider].concat(clients.flatMap(c=>[c.name,c.provider])).filter(v=>v&&String(v).trim().length>1).map(v=>String(v).trim());
 for(const v of [...new Set(full)].sort((a,b)=>b.length-a.length))t=t.replace(new RegExp("(^|[^\\w])"+esc2(v)+"(?![\\w])","gi"),(m,a)=>a+R0);
 const ws=[...parts].filter(w=>w.length>=2).sort((a,b)=>b.length-a.length);
 if(ws.length)t=t.replace(new RegExp("(^|[^\\w])(?:"+ws.map(esc2).join("|")+")(?![\\w])","gi"),(m,a)=>a+R0);
-return t.replace(/(\[redacted\][\s,]*){2,}/g,R0+" ").trim().slice(0,400)}
+const ci=s=>s.split("").map(ch=>/[a-z]/i.test(ch)?"["+ch.toLowerCase()+ch.toUpperCase()+"]":esc2(ch)).join("");
+const ss=[...sur].filter(w=>w.length>=2).sort((a,b)=>b.length-a.length);
+if(ss.length)t=t.replace(new RegExp("(^|[^\\w])(?:"+ss.map(w=>esc2(w.charAt(0).toUpperCase())+ci(w.slice(1))).join("|")+")(?![\\w])","g"),(m,a,off,str)=>{
+const w=m.slice(a.length);
+if(COMMON.test(w)){const before=str.slice(0,off+a.length).trimEnd();if(!before||/[.!?:\n]$/.test(before)||str.charAt(off+m.length)==="-")return m}
+return a+R0});
+for(const n of [...found].filter(n=>n.length>=2).sort((a,b)=>b.length-a.length))t=t.replace(new RegExp("(^|[^\\w])"+esc2(n)+"(?![\\w])","g"),(m,a)=>a+R0);
+return t.replace(/(\[redacted\][\s,]*){2,}/g,R0+" ").replace(/\[treatment\](?:[\s,]*(?:(?:and|or|of|in|on|to|with)\s+)?\[treatment\])+/g,TR).trim().slice(0,400)}
 const sentNotes=()=>clients.map(c=>redact(c.note,c)).filter(Boolean);
 var aiOK=false; /* consent is per loaded file: load() resets it */
 function askGate(){return new Promise(res=>{
