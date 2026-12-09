@@ -61,15 +61,18 @@ nav a.l:hover{color:var(--accent)}
 .hero-copy{max-width:560px;align-self:start;padding:18px 18px 18px 0;border-radius:18px}
 .hero p.sub{color:var(--mute);max-width:470px;font-size:18px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.hero-side{display:none}
+.hero-side p{display:none}
+.cta-mid{margin-top:22px}
 @media(min-width:900px){.hero-side{display:block;justify-self:end;max-width:300px;text-align:left}}
 .big-stats{display:flex;flex-wrap:wrap;gap:20px 28px;margin-bottom:14px}
 .big-stats b{display:block;font:500 54px/1 var(--display);letter-spacing:-.04em}
 .big-stats span{font:500 10px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--mute);display:block;margin-top:8px;max-width:120px}
-.hero-side p{font-size:14px;color:var(--mute)}
+@media(max-width:899px){.big-stats{flex-wrap:nowrap;gap:12px}.big-stats>div{flex:1}.big-stats b{font-size:clamp(20px,6.6vw,30px);white-space:nowrap}.big-stats span{font-size:9px;margin-top:4px}}
+@media(min-width:900px){.hero-side p{display:block;font-size:14px;color:var(--mute)}}
 .wordmark{position:relative;z-index:1;font:700 min(18.4vw,300px)/.8 var(--display);letter-spacing:-.06em;text-transform:uppercase;text-align:center;margin:0;padding:0 0 2vw;white-space:nowrap;user-select:none;color:var(--ink)}
 .hint{position:relative;z-index:3;display:flex;justify-content:space-between;gap:12px;font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--mute);padding:0 clamp(18px,4vw,40px) 18px}
 .hint i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:1px}
+@media(max-width:600px),(hover:none){.hint{display:none}}
 
 /* sections */
 .deep{background:var(--deep);color:var(--on-deep)}
@@ -350,7 +353,8 @@ h2.book{font-size:clamp(36px,5.6vw,80px)}
 <label for="visit">Average visit value ($)</label><input id="visit" type="number" inputmode="decimal" min="0" value="300">
 <p class="sm">Default recovery rate: 5%. This is our placeholder assumption, not a promise. Published vendor claims conflict (2-4% for automated email, 28-40% for phone outreach; industry estimates from sellers), so change it to what you believe.</p>
 </div>
-<div class="result" aria-live="polite"><span class="sm">Potential recovered revenue</span><strong id="out">$6,000</strong><span class="sm" id="eq">Example: 400 × 5% × $300 = $6,000</span><span class="sm" id="fee">Your cost at $75 a visit: 20 × $75 = $1,500 (4x return)</span></div>
+<div class="result" aria-live="polite"><span class="sm">Potential recovered revenue</span><strong id="out">$6,000</strong><span class="sm" id="eq">Example: 400 × 5% × $300 = $6,000</span><span class="sm" id="fee">Your cost at $75 a visit: 20 × $75 = $1,500 (illustrative ratio on these inputs: 4x)</span></div>
+<p class="cta-mid"><a class="btn" href="#audit">Get my free Lost Client Audit</a></p>
 </div></div></section>
 
 <section id="pricing"><div class="wrap">
@@ -370,7 +374,7 @@ h2.book{font-size:clamp(36px,5.6vw,80px)}
 </div></section>
 
 <section class="redband"><div class="wrap split">
-<div class="reveal"><span class="tag">Guarantee</span><h2>Zero recoveries in 90 days means you owe $0.</h2><p>You keep the full Lapse Autopsy report anyway.</p></div>
+<div class="reveal"><span class="tag">Guarantee</span><h2>Zero recoveries in 90 days means you owe $0.</h2><p>You keep the full Lapse Autopsy report anyway.</p><p class="cta-mid"><a class="btn" href="#audit">Get my free Lost Client Audit</a></p></div>
 <div class="reveal"><span class="huge" style="color:inherit">$0</span></div>
 </div></section>
 
@@ -385,7 +389,7 @@ h2.book{font-size:clamp(36px,5.6vw,80px)}
 <details><summary>Is there a setup fee?</summary><p>Not for founding clients in the first 90 days. After that it's $750 once, and we credit it against your first recoveries.</p></details>
 <details><summary>What if you don't win anyone back?</summary><p>Then you owe $0. If we recover no one in 90 days, you still keep the full report on why your clients left.</p></details>
 <details><summary>Do you need my clients' treatment records?</summary><p>No. We never take treatment names, diagnoses, photos, medications or clinical notes. We ask for names, contact details, last visit and spend, and we delete your files within 30 days after we finish.</p></details>
-<details><summary>Will my clients get texts they didn't ask for?</summary><p>No. We text only clients who gave written consent, and we stop at once if someone replies STOP. You approve every message before it goes out.</p></details>
+<details><summary>Will my clients get texts they didn't ask for?</summary><p>We text only clients with prior express written consent on file. Messages go out between 11am and 8pm in the recipient's local time, and we stop when someone replies STOP. You approve every message before it goes out.</p></details>
 <details><summary>What if a reason can't be fixed?</summary><p>Those clients score low and we skip them. You never pay for them.</p></details>
 <details><summary>How do I start?</summary><p>Ask for the free Lost Client Audit. We run it with you on a 15-minute screen-share, so your client file never leaves your computer, and you see your lapsed count, an estimate of revenue left behind, the top three reasons clients left, and your 20 most recoverable clients. No cost, no obligation.</p></details>
 </div>
@@ -396,18 +400,18 @@ h2.book{font-size:clamp(36px,5.6vw,80px)}
 <span class="tag">Free, no obligation</span>
 <h2 class="book">Get my free <em class="s">Lost Client Audit</em></h2>
 <p>Book a 15-minute screen-share. We run the Lapse Autopsy on your screen, so your client file never leaves your computer. On the call you see your lapsed count, estimated revenue left on the table, top 3 lapse reasons, and your 20 most recoverable clients. Free, no obligation.</p>
-<p><a class="btn ghost" href="autopsy/">Run it yourself now</a> <span style="display:block;margin-top:12px;font-size:14px;color:var(--deep-mute)">Want to try it yourself first? Open the Lapse Autopsy tool and run it on your own screen in minutes. Your client list stays in your browser. The optional AI button sends redacted notes only.</span></p>
+<p><a class="btn ghost" id="try" href="autopsy/">Run it yourself now</a> <span style="display:block;margin-top:12px;font-size:14px;color:var(--deep-mute)">Want to try it yourself first? Open the Lapse Autopsy tool and run it on your own screen in minutes. Your client list stays in your browser. The optional AI button sends redacted notes only.</span></p>
 </div>
 <div class="reveal">
+<p id="form-notice" class="sm" role="status"><strong>Requests open shortly.</strong> This audit request form is not accepting submissions yet. Until then, <a href="#try">run the free Lapse Autopsy yourself</a>.</p>
 <form id="form" class="card" style="max-width:520px" novalidate method="POST">
 <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-<label for="name">Name</label><input id="name" name="name" autocomplete="name" required>
-<label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required>
-<label for="clinic">Clinic name</label><input id="clinic" name="clinic" autocomplete="organization">
-<button class="btn" type="submit">Get my free Lost Client Audit</button>
+<label for="name">Name</label><input id="name" name="name" autocomplete="name" required disabled>
+<label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required disabled>
+<label for="clinic">Clinic name</label><input id="clinic" name="clinic" autocomplete="organization" disabled>
+<button class="btn" type="submit" disabled>Get my free Lost Client Audit</button>
 <p style="font-size:13px;color:var(--mute);margin:12px 0 0">We only ever ask for contacts and visit history, never treatment or chart data, and we delete your files within 30 days.</p>
 <div id="msg" role="status" hidden></div>
-<p class="sm" style="margin:10px 0 0;font-size:13px">We use Formspree to receive this form and only use your details to reply about your audit.</p>
 </form>
 </div>
 </div></section>
@@ -427,7 +431,7 @@ h2.book{font-size:clamp(36px,5.6vw,80px)}
     $('eq').textContent = l + ' × ' + r + '% × ' + fmt(v) + ' = ' + fmt(t);
     // $75 = base recovery fee; monthly cap is $3,000.
     const n = Math.round(l * r / 100), f = Math.min(3000, n * 75);
-    $('fee').textContent = 'Your cost at $75 a visit: ' + n + ' × $75 = ' + fmt(n * 75) + (n * 75 > 3000 ? ', capped at $3,000' : '') + (f ? ' (' + Math.round(t / f) + 'x return)' : '');
+    $('fee').textContent = 'Your cost at $75 a visit: ' + n + ' × $75 = ' + fmt(n * 75) + (n * 75 > 3000 ? ', capped at $3,000' : '') + (f ? ' (illustrative ratio on these inputs: ' + Math.round(t / f) + 'x)' : '');
   };
   ['lapsed', 'rate', 'visit'].forEach(id => $(id).addEventListener('input', calc));
   calc();
@@ -497,6 +501,7 @@ h2.book{font-size:clamp(36px,5.6vw,80px)}
     tiles = Array.from({length: n}, (_, i) => {
       let bx = 0, by = 0;
       for (let k = 0; k < 60; k++) { bx = W * (0.03 + R() * 0.94); by = H * (0.1 + R() * 0.84); if (free(bx, by)) break; }
+      if (!free(bx, by)) by = H * (0.9 + R() * 0.08); // no room beside the copy (phones): sit in the bottom strip
       return {
         bx, by, z: R() * 420 - 120,
         s: (mobile ? 20 : 30) + R() * (mobile ? 12 : 20), rx: R() * 6.28, ry: R() * 6.28, rz: R() * 6.28,
