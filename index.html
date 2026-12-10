@@ -151,9 +151,6 @@ th{text-align:left;font-weight:700;padding:12px 14px 12px 0;border-bottom:2px so
 td{padding:14px 14px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
 td:first-child{color:var(--mute)}
 td:last-child{font-weight:700}
-.phone{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:22px 18px}
-.phone p.sm{margin-bottom:12px}
-.bubble{background:var(--soft);border-radius:18px 18px 18px 4px;padding:14px 16px;font-size:17px;line-height:1.5;margin:0}
 
 /* calculator */
 .calc-sec{background:var(--card);border-block:1px solid var(--line)}
@@ -304,7 +301,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <li><h3>Then, a quiet gap.</h3><p>Weeks pass. No reminder, no rebooking prompt. Nobody notices she's gone.</p></li>
 <li><h3>A reason, found.</h3><p>The Lapse Autopsy reads her booking notes and reviews: she couldn't get a weekend slot.</p></li>
 <li><h3>The cause, fixed.</h3><p>You approve the fix: more Saturday slots and 30-second online booking.</p></li>
-<li><h3>A message, with proof.</h3><p>Dana hears about the change, not a discount. You approve the words.</p></li>
+<li><h3>A message, with proof.</h3><p>Dana gets a text about the new Saturday slots. You approve the words.</p></li>
 <li><h3>A client, back.</h3><p>She books and attends. Only then do you pay: $75 for that visit.</p></li>
 </ol>
 </div>
@@ -352,10 +349,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <tr><td>Same blast to everyone</td><td>Ranks clients by recoverability</td></tr>
 </tbody></table>
 </div>
-<div class="phone">
-<p class="sm">Example fix-first message (example only)</p>
-<blockquote class="bubble">Hi Dana, you mentioned booking was hard to fit in. We now have Saturday slots and online booking takes about 30 seconds. Want me to hold one for you?</blockquote>
-</div>
 </div></section>
 
 <section id="calc" class="calc-sec"><div class="wrap">
@@ -364,7 +357,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <div class="calc">
 <div class="inputs">
 <label for="lapsed">Lapsed clients</label><input id="lapsed" type="number" inputmode="numeric" min="0" value="400">
-<label for="rate">Recovery rate (%), placeholder assumption</label><input id="rate" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="5">
+<label for="rate">Recovery rate (%)</label><input id="rate" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="5">
 <label for="visit">Average visit value ($)</label><input id="visit" type="number" inputmode="decimal" min="0" value="300">
 <p class="sm" style="margin-top:12px">Default recovery rate: 5%. This is our placeholder assumption, not a promise. Published vendor claims conflict (2-4% for automated email, 28-40% for phone outreach; industry estimates from sellers), so change it to what you believe.</p>
 </div>
@@ -396,7 +389,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <section id="faq"><div class="wrap"><div style="max-width:860px">
 <h2>Questions owners ask</h2>
-<details><summary>What does FixFirst do?</summary><p>We find out why your past clients stopped coming, help you fix the cause, and then message them to say what changed. You don't send a discount blast. You pay only for clients who come back.</p></details>
+<details><summary>What does FixFirst do?</summary><p>We find out why your past clients stopped coming, help you fix the cause, and then message them to say what changed. You pay only for clients who come back.</p></details>
 <details><summary>We already send promos.</summary><p>Discounts teach clients to wait for deals. We fix the reason they left first.</p></details>
 <details><summary>What counts as a recovered client?</summary><p>Someone who books and attends an appointment within 90 days of our first message to them. We check it against your own booking system.</p></details>
 <details><summary>How much does it cost?</summary><p>$75 per recovered client for an injectable, facial or laser session. $150 for packages and memberships. $250 for high-ticket plans like body contouring. You never pay more than $3,000 in a month.</p></details>
@@ -410,7 +403,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <section id="audit" class="audit calc-sec"><div class="wrap split">
 <div>
-<h2>Get my free Lost Client Audit</h2>
+<h2>Your free Lost Client Audit</h2>
 <p>Book a 15-minute screen-share. We run the Lapse Autopsy on your screen, so your client file never leaves your computer. On the call you see your lapsed count, estimated revenue left on the table, top 3 lapse reasons, and your 20 most recoverable clients. Free, no obligation.</p>
 <p><a class="btn ghost" id="try" href="autopsy/">Run it yourself now</a></p>
 <p class="sm">Want to try it yourself first? Open the Lapse Autopsy tool and run it on your own screen in minutes. Your client list stays in your browser. The optional AI button sends redacted notes only.</p>
@@ -429,7 +422,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 </div>
 </div></section>
 </main>
-<footer><div class="wrap"><span>FixFirst. Vendor figures on this page are industry estimates from sellers, not promises.</span><span>Also for <a href="hvac/">HVAC and home services</a> and <a href="vet/">vet clinics</a></span><span>© FixFirst</span></div></footer>
+<footer><div class="wrap"><span>FixFirst. Vendor figures on this page are industry estimates from sellers, not promises.</span><span>Also for <a href="hvac/">HVAC and home services</a> and <a href="vet/">vet clinics</a></span><span>© 2026 FixFirst</span></div></footer>
 <script>
 {
   const FORM_ENDPOINT = '';
