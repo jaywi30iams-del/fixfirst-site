@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FixFirst for HVAC and home services</title>
+<meta name="claude:search" content="FixFirst is a pay-per-recovered-customer win-back service for HVAC and home services companies. It finds why each past customer or lapsed maintenance-plan member went quiet, fixes the cause with your approval, then reaches out with proof. You pay only when a recovered customer completes an invoiced job. Includes a calculator, pricing and a free Lost Customer Audit request form.">
+<meta name="description" content="Find out why your customers stopped calling, fix the cause, then win them back. Free Lost Customer Audit. Pay only when a recovered customer completes an invoiced job.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B6F64'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23EEF0F6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Public+Sans:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* FixFirst: the clinic's own booking book (Bricolage Grotesque + Public Sans: plain zeros for prices). Bold moment = the hero week. Everything else quiet. */
+:root{--paper:#EEF0F6;--card:#FFFFFF;--soft:#E2E4EF;--ink:#1E1B3A;--mute:#4F4C6B;--line:#CFD1E1;--teal:#0B6F64;--teal-ink:#FFFFFF;--hl:#F2E35B;--hl-ink:#1E1B3A;--band:#1E1B3A;--on-band:#EEF0F6;--focus:#0B6F64;
+--display:'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif;--body:'Public Sans',ui-sans-serif,system-ui,sans-serif;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#15132B;--card:#1F1C3A;--soft:#2A2750;--ink:#ECEBF6;--mute:#B4B1CF;--line:#3A3764;--teal:#5BD1C0;--teal-ink:#0A1F1C;--band:#0C0B1E;--on-band:#ECEBF6;--focus:#5BD1C0;color-scheme:dark}}
+:root[data-theme=dark]{--paper:#15132B;--card:#1F1C3A;--soft:#2A2750;--ink:#ECEBF6;--mute:#B4B1CF;--line:#3A3764;--teal:#5BD1C0;--teal-ink:#0A1F1C;--band:#0C0B1E;--on-band:#ECEBF6;--focus:#5BD1C0;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+p{margin:0 0 1em;max-width:62ch}
+h1,h2,h3{font-family:var(--display);margin:0;font-weight:750;letter-spacing:-.015em;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(34px,4.4vw,58px);font-variation-settings:"wdth" 82;margin-bottom:.45em}
+h3{font-size:22px;font-variation-settings:"wdth" 92;line-height:1.2;margin-bottom:.35em}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+section{padding:clamp(72px,10vw,128px) 0}
+.sm{font-size:15px;color:var(--mute)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:8px;text-decoration:none}
+.skip:focus{top:12px}
+main:focus{outline:none}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:22px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;font:800 22px var(--display);font-variation-settings:"wdth" 85;text-decoration:none;margin-right:auto}
+.logo i{width:26px;height:26px;border-radius:7px;background:var(--teal);display:grid;place-items:center}
+.logo i::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--paper)}
+nav a.l{display:none;text-decoration:none;font-size:16px;padding:8px 2px;border-bottom:2px solid transparent;transition:border-color .2s}
+nav a.l:hover{border-bottom-color:var(--teal)}
+@media(min-width:900px){nav a.l{display:inline-block}}
+.tt{min-height:44px;min-width:44px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;cursor:pointer;font:400 15px var(--body);padding:0 14px}
+@media(max-width:520px){.tt{display:none}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border:2px solid var(--teal);border-radius:12px;background:var(--teal);color:var(--teal-ink);font:700 17px var(--body);text-decoration:none;cursor:pointer;transition:transform .18s,box-shadow .18s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 0 -2px color-mix(in srgb,var(--teal) 35%,transparent)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.small{min-height:44px;padding:0 16px;font-size:15px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+/* hero */
+.hero{padding:clamp(40px,6vw,80px) 0 clamp(56px,7vw,96px)}
+.hero .wrap{display:grid;gap:clamp(36px,5vw,64px);align-items:start}
+@media(min-width:980px){.hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start}.hero .week{margin-top:12px}.hero .slot{height:60px}}
+h1{font-size:clamp(46px,6.2vw,88px);font-weight:800;line-height:.93;letter-spacing:-.025em}
+/* the headline widens line by line: clients coming back into the book */
+h1 span{display:block}
+h1 .w1{font-variation-settings:"wdth" 75}
+h1 .w2{font-variation-settings:"wdth" 87}
+h1 .w3{font-variation-settings:"wdth" 100}
+.lede{font-size:clamp(18px,1.5vw,21px);margin-top:26px;max-width:34em}
+.offer{margin:34px 0 0;padding:0;display:grid;border-top:1px solid var(--line);max-width:560px}
+.offer div{display:grid;grid-template-columns:9.5em 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.offer dt{font-weight:700}
+.offer dd{margin:0;color:var(--mute)}
+@media(max-width:600px){.offer div{grid-template-columns:6.5em 1fr}}
+
+/* the week */
+.week{margin:0;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(14px,2vw,24px);box-shadow:0 1px 0 var(--line),0 24px 48px -32px color-mix(in srgb,var(--ink) 45%,transparent)}
+.week-top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-bottom:14px}
+.week-top b{font:750 20px var(--display);font-variation-settings:"wdth" 88}
+.week-top span{font-size:14px;color:var(--mute)}
+.wk{display:grid;grid-template-columns:2.9em repeat(6,minmax(0,1fr));gap:6px}
+.wk-h{font-size:13px;font-weight:700;text-align:center;color:var(--mute);padding-bottom:2px}
+.wk-t{font-size:12px;color:var(--mute);align-self:center;text-align:right;padding-right:4px}
+.slot{height:52px;border-radius:9px;display:block}
+.booked{background:var(--soft)}
+.open{border:1px solid var(--soft)}
+.gap{position:relative;border:1.5px dashed var(--ink);background:linear-gradient(var(--hl),var(--hl)) no-repeat left/0% 100%;color:var(--ink);font:700 13px/1.1 var(--body);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;width:100%;transition:background-size .5s cubic-bezier(.3,.7,.2,1),border-color .2s}
+.gap .st{font-weight:400;font-size:11px;color:var(--mute)}
+.gap .st::after{content:attr(data-m)}
+.gap:hover{border-style:solid}
+.gap[aria-pressed=true]{background-size:100% 100%;border-style:solid;border-color:var(--ink);color:var(--hl-ink)}
+.gap[aria-pressed=true] .st{color:var(--hl-ink)}
+.gap[aria-pressed=true] .st::after{content:"Back"}
+.wk-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 18px;margin-top:16px;font-size:15px}
+.wk-foot p{margin:0}
+.key{display:flex;gap:14px;font-size:13px;color:var(--mute)}
+.key i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+.week figcaption{margin-top:10px}
+@media(max-width:480px){.slot{height:46px}.gap .st{display:none}.wk{gap:4px;grid-template-columns:2.4em repeat(6,minmax(0,1fr))}}
+
+/* story */
+.story{background:var(--card);border-block:1px solid var(--line)}
+.story .wrap{display:grid;gap:48px}
+@media(min-width:900px){.story .wrap{grid-template-columns:1.1fr .9fr;align-items:start}}
+.note{font-size:15px;color:var(--mute);margin-bottom:28px}
+.tl{list-style:none;margin:0;padding:0;counter-reset:s}
+.tl li{position:relative;padding:0 0 28px 44px;counter-increment:s}
+.tl li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;border:2px solid var(--teal);color:var(--teal);font:700 14px/24px var(--body);text-align:center}
+.tl li::after{content:"";position:absolute;left:13px;top:32px;bottom:4px;width:2px;background:var(--line)}
+.tl li:last-child::after{display:none}
+.tl p{margin:0;color:var(--mute)}
+.client{position:sticky;top:100px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px}
+.client-top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.client-top i{width:44px;height:44px;border-radius:50%;background:var(--teal);color:var(--teal-ink);display:grid;place-items:center;font:700 15px var(--body);font-style:normal}
+.client-top b{display:block}
+.client-top span{font-size:14px;color:var(--mute)}
+.client dl{margin:0}
+.client dl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:16px}
+.client dd{margin:0;font-weight:700;text-align:right}
+.client .msg{margin:14px 0;padding:14px 16px;background:var(--card);border-radius:14px 14px 14px 4px;font-size:16px;line-height:1.5}
+.client .paid dd{background:var(--hl);color:var(--hl-ink);padding:0 6px;border-radius:4px}
+
+/* problem + chart */
+.split{display:grid;gap:44px}
+@media(min-width:900px){.split{grid-template-columns:1.1fr .9fr;align-items:center}}
+.statement{font-size:clamp(20px,1.8vw,24px);line-height:1.5}
+.bars{margin:0}
+.bars figcaption{font-weight:700;margin-bottom:16px}
+.bar{display:grid;grid-template-columns:8.5em 1fr auto;gap:4px 14px;align-items:center;margin-bottom:16px}
+.bar span{font-size:16px}
+.bar div{height:14px;background:var(--soft);border-radius:4px;overflow:hidden}
+.bar div i{display:block;height:100%;width:var(--v);background:var(--teal);border-radius:0 4px 4px 0}
+.bar b{font:750 26px/1 var(--display);min-width:2.6em;text-align:right}
+
+/* steps */
+.steps{list-style:none;padding:0;margin:40px 0 0;display:grid;gap:28px;counter-reset:n}
+@media(min-width:760px){.steps{grid-template-columns:repeat(4,1fr)}}
+.steps li{counter-increment:n;border-top:2px solid var(--ink);padding-top:18px}
+.steps li::before{content:"Step " counter(n);display:block;font-size:15px;color:var(--teal);font-weight:700;margin-bottom:8px}
+.steps p{margin:0;color:var(--mute);font-size:17px}
+
+/* compare + message */
+.compare{display:grid;gap:44px}
+@media(min-width:900px){.compare{grid-template-columns:1.3fr .7fr;align-items:end}}
+table{width:100%;border-collapse:collapse;font-size:17px}
+th{text-align:left;font-weight:700;padding:12px 14px 12px 0;border-bottom:2px solid var(--ink)}
+td{padding:14px 14px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{color:var(--mute)}
+td:last-child{font-weight:700}
+.phone{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:22px 18px}
+.phone p.sm{margin-bottom:12px}
+.bubble{background:var(--soft);border-radius:18px 18px 18px 4px;padding:14px 16px;font-size:17px;line-height:1.5;margin:0}
+
+/* calculator */
+.calc-sec{background:var(--card);border-block:1px solid var(--line)}
+.calc{display:grid;gap:24px;margin-top:28px}
+@media(min-width:860px){.calc{grid-template-columns:1fr 1fr}}
+.inputs{display:grid;gap:6px;align-content:start}
+label{font-weight:700;font-size:16px;margin-top:12px}
+input{font:400 18px var(--body);color:var(--ink);background:var(--paper);border:1.5px solid var(--mute);border-radius:10px;min-height:52px;padding:0 14px;width:100%}
+input:focus-visible{border-color:var(--focus)}
+input:disabled{opacity:.6;cursor:not-allowed}
+.result{background:var(--band);color:var(--on-band);border-radius:20px;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:10px;justify-content:center}
+.result .sm{color:color-mix(in srgb,var(--on-band) 80%,transparent)}
+.result strong{font:800 clamp(48px,6vw,80px)/1 var(--display);font-variation-settings:"wdth" 80}
+.result :focus-visible{outline-color:var(--hl)}
+.cta-mid{margin:22px 0 0}
+
+/* pricing */
+.tiers{list-style:none;margin:28px 0;padding:0;border-top:2px solid var(--ink)}
+.tiers li{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
+.t-name{font-size:19px}
+.t-name small{display:block;color:var(--mute);font-size:15px}
+.tiers b{font:800 36px var(--display);font-variation-settings:"wdth" 85;white-space:nowrap}
+.cols{display:grid;gap:18px}
+@media(min-width:760px){.cols{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.card h3{font:700 18px var(--body);letter-spacing:0}
+.card .big{display:block;font:800 44px/1.1 var(--display);font-variation-settings:"wdth" 85;margin:4px 0 8px}
+.card p{margin:0;color:var(--mute)}
+
+/* guarantee band */
+.hero .wrap.photo{display:block;padding-top:clamp(28px,5vw,56px)}
+.photo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:22px;border:1px solid var(--line)}
+@media(min-width:760px){.photo img{aspect-ratio:21/9}}
+.band{background:var(--band);color:var(--on-band)}
+.band h2{max-width:16em}
+.band p{color:color-mix(in srgb,var(--on-band) 82%,transparent)}
+@media(min-width:900px){.band .wrap{position:relative}.band .wrap::after{content:"$0" / "";position:absolute;right:24px;top:50%;transform:translateY(-50%);font:800 clamp(180px,20vw,280px)/1 var(--display);letter-spacing:-.04em;color:var(--teal)}}
+.band .btn{background:var(--on-band);border-color:var(--on-band);color:var(--band)}
+.band :focus-visible{outline-color:var(--hl)}
+
+/* faq */
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:2px solid var(--ink)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font:700 19px var(--body)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 26px/1 var(--display);color:var(--teal);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mute);padding-bottom:12px}
+
+/* audit */
+.audit .split{align-items:start}
+#form{display:grid;gap:4px}
+#form .btn{margin-top:18px}
+#msg{margin-top:12px;font-weight:700}
+#form-notice{margin-bottom:14px}
+#form-notice a{color:var(--teal);font-weight:700}
+
+footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:15px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+<header><div class="wrap"><nav aria-label="Main">
+<a class="logo" href="#top"><i aria-hidden="true"></i>fixfirst</a>
+<a class="l" href="#how">How it works</a><a class="l" href="#calc">Calculator</a><a class="l" href="#pricing">Pricing</a><a class="l" href="#faq">FAQ</a>
+<button class="tt" id="theme" type="button" aria-label="Toggle light or dark theme">Theme</button>
+<a class="btn small" href="#audit">Free audit</a>
+</nav></div></header>
+<main id="top" tabindex="-1">
+
+<section class="hero" aria-label="Introduction"><div class="wrap">
+<div>
+<h1><span class="w1">Find out why your customers stopped calling.</span> <span class="w2">Fix it.</span> <span class="w3">Then win them back.</span></h1>
+<p class="lede">FixFirst finds out why each past service customer and lapsed maintenance-plan member went quiet, fixes the cause with your approval, then reaches out and shows what changed. You pay only for customers who come back and complete a job.</p>
+<div class="cta"><a class="btn" href="#audit">Get my free Lost Customer Audit</a><a class="btn ghost" href="#how">How it works</a></div>
+<dl class="offer">
+<div><dt>Setup</dt><dd>$0 for founding clients, first 90 days</dd></div>
+<div><dt>Recovery fee</dt><dd>$35 flat fee for a recovered tune-up</dd></div>
+<div><dt>Monthly cap</dt><dd>Capped. Monthly cap set by list size</dd></div>
+</dl>
+<p class="sm" style="margin-top:14px">Pay per recovered customer: a completed, invoiced job within 90 days of outreach, verified in your own service software.</p>
+</div>
+<figure class="week" aria-labelledby="wk-title">
+<div class="week-top"><b id="wk-title">An example week</b><span>Dashed slots are lapsed customers</span></div>
+<div class="wk">
+<span class="wk-h" aria-hidden="true"></span>
+<span class="wk-h">Mon</span>
+<span class="wk-h">Tue</span>
+<span class="wk-h">Wed</span>
+<span class="wk-h">Thu</span>
+<span class="wk-h">Fri</span>
+<span class="wk-h">Sat</span>
+<span class="wk-t">8:00</span>
+<span class="slot booked" title="Booked"></span>
+<span class="slot open" title="Open"></span>
+<button type="button" class="slot gap" aria-pressed="false" aria-label="SM, Sam M., lapsed 14 months"><span class="ini">SM</span><span class="st" data-m="14 mo"></span></button>
+<span class="slot booked" title="Booked"></span>
+<span class="slot booked" title="Booked"></span>
+<span class="slot open" title="Open"></span>
+<span class="wk-t">10:00</span>
+<span class="slot booked" title="Booked"></span>
+<span class="slot booked" title="Booked"></span>
+<span class="slot open" title="Open"></span>
+<button type="button" class="slot gap" aria-pressed="false" aria-label="RT, R.T., lapsed 18 months"><span class="ini">RT</span><span class="st" data-m="18 mo"></span></button>
+<span class="slot booked" title="Booked"></span>
+<span class="slot open" title="Open"></span>
+<span class="wk-t">12:00</span>
+<span class="slot open" title="Open"></span>
+<span class="slot booked" title="Booked"></span>
+<span class="slot booked" title="Booked"></span>
+<span class="slot booked" title="Booked"></span>
+<button type="button" class="slot gap" aria-pressed="false" aria-label="KB, K.B., lapsed 13 months"><span class="ini">KB</span><span class="st" data-m="13 mo"></span></button>
+<span class="slot open" title="Open"></span>
+<span class="wk-t">2:00</span>
+<button type="button" class="slot gap" aria-pressed="false" aria-label="DL, D.L., lapsed 22 months"><span class="ini">DL</span><span class="st" data-m="22 mo"></span></button>
+<span class="slot booked" title="Booked"></span>
+<span class="slot open" title="Open"></span>
+<span class="slot booked" title="Booked"></span>
+<span class="slot booked" title="Booked"></span>
+<button type="button" class="slot gap" aria-pressed="false" aria-label="PW, P.W., lapsed 16 months"><span class="ini">PW</span><span class="st" data-m="16 mo"></span></button>
+<span class="wk-t">4:00</span>
+<span class="slot booked" title="Booked"></span>
+<span class="slot open" title="Open"></span>
+<button type="button" class="slot gap" aria-pressed="false" aria-label="JA, J.A., lapsed 25 months"><span class="ini">JA</span><span class="st" data-m="25 mo"></span></button>
+<span class="slot open" title="Open"></span>
+<span class="slot booked" title="Booked"></span>
+<button type="button" class="slot gap" aria-pressed="false" aria-label="CF, C.F., lapsed 15 months"><span class="ini">CF</span><span class="st" data-m="15 mo"></span></button>
+</div>
+<div class="wk-foot">
+<p aria-live="polite" aria-atomic="true"><b id="wk-n">0</b> of 7 lapsed customers booked back. At $35 for a tune-up, you'd pay <b id="wk-fee">$0</b>.</p>
+<span class="key" aria-hidden="true"><span><i style="background:var(--soft)"></i>Booked</span><span><i style="border:1.5px dashed var(--ink)"></i>Lapsed</span><span><i style="background:var(--hl);outline:1.5px solid var(--ink);outline-offset:-1.5px"></i>Back</span></span>
+</div>
+<figcaption class="sm">Fictional sample. Select a dashed slot to mark that customer as back.</figcaption>
+</figure>
+</div>
+<div class="wrap photo"><img src="../img/hvac.jpg" width="1600" height="1073" alt="A clipboard with a blank maintenance schedule and a tablet on the back of a service truck on a quiet street." loading="lazy" decoding="async"></div>
+</section>
+
+<section class="story" aria-labelledby="story-h"><div class="wrap">
+<div>
+<h2 id="story-h">One lost customer, start to finish</h2>
+<p class="note">Example customer, not real data.</p>
+<ol class="tl">
+<li><h3>A customer, booked.</h3><p>Sam has the furnace tuned up in October. A year later, nothing has been scheduled.</p></li>
+<li><h3>Then, a quiet gap.</h3><p>Seasons pass. No tune-up reminder, no plan renewal notice. Nobody notices Sam is gone.</p></li>
+<li><h3>A reason, found.</h3><p>The audit tags Sam's likely reason from your service list: a missed tune-up season and no reminder.</p></li>
+<li><h3>The cause, fixed.</h3><p>You approve the fix: a tune-up reminder before each season.</p></li>
+<li><h3>A message, with proof.</h3><p>Sam hears about the change, not a discount. You approve the words.</p></li>
+<li><h3>A customer, back.</h3><p>Sam books, and the job is completed and invoiced. Only then do you pay: $35 for that tune-up.</p></li>
+</ol>
+</div>
+<aside class="client" aria-label="Sam's customer card">
+<div class="client-top"><i aria-hidden="true">SM</i><div><b>Sam M.</b><span>Tune-up, last job Oct 12</span></div></div>
+<dl>
+<div><dt>Likely reason</dt><dd>No tune-up reminder</dd></div>
+<div><dt>Fix approved</dt><dd>Seasonal reminder added</dd></div>
+</dl>
+<p class="msg">Hi Sam, we now send a reminder before each season, and we have openings this month. Want me to hold a time for you?</p>
+<dl><div class="paid"><dt>Job completed and invoiced</dt><dd>You pay $35</dd></div></dl>
+</aside>
+</div></section>
+
+<section id="problem"><div class="wrap split">
+<div>
+<h2>Most customers don't leave angry</h2>
+<p class="statement">The tune-up reminder never came, the plan lapsed, or a callback took too long, and another company's truck showed up first. Then a generic "we miss you" message arrives months late and fixes nothing.</p>
+</div>
+<div class="card"><span class="big">90 days</span>
+<p><strong>What counts as recovered.</strong> A completed, invoiced job within 90 days of our first outreach, as recorded in your own service software. A quote that never becomes a job does not count, and you are not billed for it.</p></div>
+</div></section>
+
+<section id="how" style="padding-top:0"><div class="wrap">
+<h2>Four steps. You approve every one.</h2>
+<ol class="steps">
+<li><h3>Audit</h3><p>In a 15-minute screen-share we read your service software's customer list on your own screen, so the file never leaves your computer. We tag each lapsed customer with a likely reason: missed tune-up season, expired maintenance plan, slow callback after a repair, price, or no reminder at all.</p></li>
+<li><h3>Score</h3><p>We rank customers by how likely they are to return, so you see where the work is.</p></li>
+<li><h3>Fix</h3><p>You pick the fixes worth making: a tune-up reminder before each season, a callback process, a plan renewal notice, open slots in the weeks that usually run empty. We do nothing until you approve.</p></li>
+<li><h3>Reach out with proof</h3><p>Each message says what is different now, for example that a missed callback gets a same-day response. You approve every message. Sends are capped, and anyone who opts out is suppressed everywhere.</p></li>
+</ol>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap compare">
+<div>
+<h2 id="diff-h">What makes it different</h2>
+<table aria-labelledby="diff-h"><thead><tr><th scope="col">Typical win-back tool</th><th scope="col">FixFirst</th></tr></thead><tbody>
+<tr><td>Sends a sequence by last-service date</td><td>Finds the reason each customer went quiet</td></tr>
+<tr><td>Messages without changing anything</td><td>Fixes the cause first</td></tr>
+<tr><td>Software fee or retainer</td><td>Pay per recovered customer</td></tr>
+<tr><td>Same blast to everyone</td><td>Ranks customers by how likely they are to return</td></tr>
+</tbody></table>
+</div>
+<div class="phone">
+<p class="sm">Example fix-first message (example only)</p>
+<blockquote class="bubble">Hi Sam, if getting a visit booked took too long, or a call back never came, that was our fault. We fixed it: a missed callback now gets a same-day response. See for yourself and pick a time.</blockquote>
+</div>
+</div></section>
+
+<section id="calc" class="calc-sec"><div class="wrap">
+<h2>What's walking out the door?</h2>
+<p>Lapsed customers × recovery rate × average job value = potential recovered revenue.</p>
+<div class="calc">
+<div class="inputs">
+<label for="lapsed">Lapsed customers</label><input id="lapsed" type="number" inputmode="numeric" min="0" value="400">
+<label for="rate">Recovery rate (%), placeholder assumption</label><input id="rate" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="5">
+<label for="visit">Average job value ($), placeholder</label><input id="visit" type="number" inputmode="decimal" min="0" value="130">
+<p class="sm" style="margin-top:12px">Default recovery rate: 5%. This is our placeholder assumption, not a promise, so change it to what you believe. The fee shown follows the flat fee for the job value you enter. Monthly caps depend on the size of your customer list and are not applied here.</p>
+</div>
+<div class="result" aria-live="polite"><span class="sm">Potential recovered revenue</span><strong id="out">$0</strong><span class="sm" id="eq">&nbsp;</span><span class="sm" id="fee">&nbsp;</span>
+<p class="cta-mid"><a class="btn" href="#audit">Get my free Lost Customer Audit</a></p></div>
+</div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+<h2>Pay for customers who come back</h2>
+<p class="sm">Per recovered customer, one flat fee set by the value of the first completed job:</p>
+<ul class="tiers">
+<li><span class="t-name">Tune-up<small>Job invoiced $60 to $149</small></span><b>$35</b></li>
+<li><span class="t-name">Repair<small>Job invoiced $400 to $999</small></span><b>$150</b></li>
+<li><span class="t-name">System replacement<small>Job invoiced $2,500 and up</small></span><b>$400</b></li>
+</ul>
+<p class="sm" style="margin:0 0 22px">Typical job values are estimates. The band is set by the actual invoice, so a job outside these ranges falls in the band that matches it. A tune-up invoiced at $150 or more, or bundled with a repair, is billed at the higher band.</p>
+<div class="cols">
+<div class="card"><h3>Setup</h3><span class="big">$0</span><p>For the first 90 days (founding clients). After that, a one-time setup fee based on the size of your customer list, credited against your first recoveries.</p></div>
+<div class="card"><h3>Monthly cap</h3><span class="big">Capped</span><p>Your monthly cap depends on the size of your customer list, so there is a limit on what you pay in a month.</p></div>
+</div>
+<p style="margin-top:22px">Invoiced monthly, only for jobs completed and invoiced and recorded in your own service software. The job must be dated on or after the outreach date and must not be refunded or cancelled. Each customer is billed once per 90-day window. No recoveries means you owe $0.</p>
+</div></section>
+
+<section class="band" aria-labelledby="g-h"><div class="wrap">
+<h2 id="g-h">No recoveries means you owe $0.</h2>
+<p>You still keep the full Lapse Autopsy report.</p>
+<p class="cta-mid"><a class="btn" href="#audit">Get my free Lost Customer Audit</a></p>
+</div></section>
+
+<section id="faq"><div class="wrap"><div style="max-width:860px">
+<h2>Questions owners ask</h2>
+<details><summary>What does FixFirst do?</summary><p>We find out why your past customers and lapsed plan members stopped calling, help you fix the cause, and then message them to say what changed. You pay only for customers who come back and complete a job.</p></details>
+<details><summary>What counts as a recovered customer?</summary><p>A customer with a completed, invoiced job within 90 days of our first outreach, as recorded in your own service software. The job must be dated on or after the outreach date and must not be refunded or cancelled. A quote that never becomes a job does not count.</p></details>
+<details><summary>How much does it cost?</summary><p>One flat fee per recovered customer, set by the value of that first completed job: $35 for a tune-up, $150 for a repair, $400 for a system replacement. A job outside those ranges falls in the band that matches its invoice. Monthly caps depend on the size of your customer list.</p></details>
+<details><summary>Is there a setup fee?</summary><p>Not for founding clients in the first 90 days. After that it is a one-time fee based on the size of your list, credited against your first recoveries.</p></details>
+<details><summary>What if you don't win anyone back?</summary><p>Then you owe $0, and you still keep the full report on why your customers went quiet.</p></details>
+<details><summary>When is the best time to start?</summary><p>Outreach works best just before a tune-up season. We can tell you on the audit call whether starting now or closer to the season suits your business.</p></details>
+<details><summary>Will my customers get texts they didn't ask for?</summary><p>We text only customers with prior express written consent on file. Everyone else gets email, or nothing. Texts go out between 11am and 8pm in the customer's local time, and every text ends with "Reply STOP to opt out". Emails carry your postal address and an unsubscribe link. You approve every message before it goes out.</p></details>
+<details><summary>Do I have to share my customer file?</summary><p>No. We run the audit in a 15-minute screen-share, so your file never leaves your computer. We ask for names, contact details, last job and spend, and we delete your files within 30 days after we finish.</p></details>
+<details><summary>How do I start?</summary><p>Ask for the free Lost Customer Audit. We run it with you on a 15-minute screen-share, and you see how many customers have gone quiet, the top three reasons, and the 20 most likely to return. No cost, no obligation.</p></details>
+</div></div></section>
+
+<section id="audit" class="audit calc-sec"><div class="wrap split">
+<div>
+<h2>Get my free Lost Customer Audit</h2>
+<p>Book a 15-minute screen-share. We run the Lapse Autopsy on your screen, so your customer file never leaves your computer. On the call you see how many customers have gone quiet, the top three reasons, and the 20 most likely to return. Free, no obligation.</p>
+<p><a class="btn ghost" id="try" href="../autopsy/">Run it yourself now</a></p>
+<p class="sm">Want to try it yourself first? Open the Lapse Autopsy tool and run it on your own screen in minutes. Your client list stays in your browser. The optional AI button sends redacted notes only.</p>
+</div>
+<div>
+<p id="form-notice" class="sm" role="status"><strong>Requests open shortly.</strong> This audit request form is not accepting submissions yet. Until then, <a href="#try">run the free Lapse Autopsy yourself</a>.</p>
+<form id="form" class="card" style="max-width:520px" novalidate method="POST">
+<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+<label for="name">Name</label><input id="name" name="name" autocomplete="name" required disabled>
+<label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required disabled>
+<label for="clinic">Company name</label><input id="clinic" name="clinic" autocomplete="organization" disabled>
+<button class="btn" type="submit" disabled>Get my free Lost Customer Audit</button>
+<p class="sm" style="margin:12px 0 0">We only ever ask for contacts and visit history, never treatment or chart data, and we delete your files within 30 days.</p>
+<div id="msg" role="status" hidden></div>
+</form>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>FixFirst. Example values on this page are illustrations, not promises.</span><span>© FixFirst</span></div></footer>
+<script>
+{
+  const FORM_ENDPOINT = '';
+  const $ = id => document.getElementById(id);
+  const fmt = n => n.toLocaleString('en-US', {style:'currency', currency:'USD', maximumFractionDigits:0});
+  const calc = () => {
+    const l = Math.max(0, parseFloat($('lapsed').value) || 0);
+    const r = Math.max(0, parseFloat($('rate').value) || 0);
+    const v = Math.max(0, parseFloat($('visit').value) || 0);
+    const t = l * (r / 100) * v;
+    $('out').textContent = fmt(t);
+    $('eq').textContent = l + ' × ' + r + '% × ' + fmt(v) + ' = ' + fmt(t);
+    // Flat fee by value band (Product/Pricing for Any Business, section 2). Caps depend on list size, so none is applied here.
+    const fee = x => x < 60 ? 15 : x < 150 ? 35 : x < 400 ? 75 : x < 1000 ? 150 : x < 2500 ? 250 : 400;
+    const n = Math.round(l * r / 100), p = fee(v), c = n * p;
+    $('fee').textContent = 'Your cost at $' + p + ' per job: ' + n + ' × $' + p + ' = ' + fmt(c) + (c ? ' (illustrative ratio on these inputs: ' + Math.round(t / c) + 'x)' : '');
+  };
+  ['lapsed', 'rate', 'visit'].forEach(id => $(id).addEventListener('input', calc));
+  calc();
+  $('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target;
+    const m = $('msg');
+    if (!f.checkValidity()) { f.reportValidity(); return; }
+    m.hidden = false;
+    if (!FORM_ENDPOINT) { m.textContent = 'Requests open shortly. Please check back soon.'; return; }
+    const b = f.querySelector('button[type=submit]');
+    b.disabled = true; m.textContent = 'Sending...';
+    fetch(FORM_ENDPOINT, {method: 'POST', body: new FormData(f), headers: {Accept: 'application/json'}})
+      .then(r => {
+        if (r.ok) { f.reset(); m.textContent = 'Thanks! Your request is in. We will email you within one business day with times for your 15-minute screen-share.'; }
+        else { m.textContent = 'Sorry, that did not go through. Please try again in a minute.'; }
+      })
+      .catch(() => { m.textContent = 'Network problem: your request was not sent. Please try again.'; })
+      .finally(() => { b.disabled = false; });
+  });
+  $('theme').addEventListener('click', () => {
+    const root = document.documentElement;
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+  });
+  // Hero week: the page's one motion moment. Three gaps fill in on load; visitors book the rest.
+  const gaps = [...document.querySelectorAll('.gap')];
+  const tally = () => { const n = gaps.filter(g => g.getAttribute('aria-pressed') === 'true').length; $('wk-n').textContent = n; $('wk-fee').textContent = fmt(n * 35); };
+  gaps.forEach(g => g.addEventListener('click', () => { g.setAttribute('aria-pressed', String(g.getAttribute('aria-pressed') !== 'true')); tally(); }));
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fill = () => [0, 3, 5].forEach((i, k) => setTimeout(() => { gaps[i].setAttribute('aria-pressed', 'true'); tally(); }, calm ? 0 : 500 + k * 550));
+  const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); fill(); } }, {threshold: .4});
+  io.observe(document.querySelector('.week'));
+}
+</script>
+</body>
+</html>
